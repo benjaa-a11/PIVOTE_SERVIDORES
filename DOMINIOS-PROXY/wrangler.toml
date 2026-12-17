@@ -1,0 +1,14 @@
+name = "bestleague-proxy"
+main = "worker.js"
+compatibility_date = "2026-12-17"
+workers_dev = true
+
+# Tiempo de caché del código fuente en segundos (1 hora).
+# El página suele actualizarse cada pocas horas; ajusta a tu gusto.
+[vars]
+CACHE_TTL = "3600"
+
+# Opcional: para publicar en tu propio dominio, agrega:
+# [[routes]]
+# pattern = "api.tudominio.com/*"
+# zone_name = "tudominio.com"

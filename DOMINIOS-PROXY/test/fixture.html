@@ -1,0 +1,1372 @@
+﻿
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>VerificaciÃ³n de ExtensiÃ³n e InclusiÃ³n de Reproductor</title>
+    <link rel="stylesheet" href="https://boxicons.com/css/boxicons.min.css">
+    <script src="https://unpkg.com/videoplayer-extension@latest/index.min.js"></script>
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        #player {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; /* Aspect ratio 16:9 */
+            background: #000;
+        }
+
+        #player iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+.alert-card {
+    background-color: #333;
+    border-radius: 8px;
+    padding: 20px;
+    max-width: 600px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    margin: 20px auto;
+}
+
+.alert-card h2 {
+    margin-top: 0;
+    font-size: 24px;
+}
+
+.alert-card .boxicon {
+    font-size: 48px;
+    color: #ff0;
+}
+
+.alert-card p {
+    margin: 10px 0;
+    color: #ebebeb;
+}
+
+@media (max-width: 480px) {
+    .alert-card {
+        max-width: 90%;
+        padding: 5px;
+        margin-right: 50px;
+    }
+
+    .alert-card h2 {
+        font-size: 20px;
+    }
+
+    .alert-card .boxicon {
+        font-size: 36px;
+    }
+
+    .alert-card p {
+        font-size: 14px;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    .alert-card {
+        max-width: 80%;
+        padding: 25px;
+    }
+
+    .alert-card h2 {
+        font-size: 22px;
+    }
+
+    .alert-card .boxicon {
+        font-size: 42px;
+    }
+
+    .alert-card p {
+        font-size: 16px; 
+    }
+}
+
+
+
+        a {
+            color: #0f0;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+<div id="player" class="hidden"></div>
+<div id="alerta-extension" style="text-align: center;" class="hidden alert">
+    <i class="bx bx-error-circle boxicon"></i><div id="jb" class="jumbotron"><div class="image"><h3>Imagen (Brave):</h3>
+                <img src="brave2026.png" width="40%" alt="Reproductor MPD/M3U8/M3U/EPG"
+                >
+            </div><h1>Reproductor MPD/M3U8/M3U/EPG</h1></div><p><i style="color:red">NOTA</i>:
+            Para reproducir este canal necesitas instalar la extensiÃ³n
+            <strong>Reproductor MPD/M3U8/M3U/EPG</strong></p>
+        <h2>InstalaciÃ³n</h2>
+        <p>Para instalar la extensiÃ³n ingresa a <a id="extension-download"target="_blank" rel="noopener noreferrer"
+            > Reproductor MPD/M3U8/M3U/EPG</a></p><p> Una vez instalada la extensiÃ³n recarga la pÃ¡gina y disfruta del canal.
+        </p>
+</div>
+    </div>
+    <script type="text/javascript">const ua = navigator.userAgent.toLowerCase();const downloadLink = document.getElementById('extension-download');if (ua.includes('firefox')) {downloadLink.href ='https://addons.mozilla.org/firefox/addon/videoplayer-mpd-m3u8-iptv-epg/';downloadLink.textContent =
+        'Instalar para Firefox';} else {downloadLink.href =
+        'https://chromewebstore.google.com/detail/reproductor-mpdm3u8m3uepg/opmeopcambhfimffbomjgemehjkbbmji';downloadLink.textContent ='Instalar para Chrome / Brave / Edge';}
+        </script>
+    <script type="text/javascript">
+        function getParameterByName(name) {
+            name = name.replace(/[\[]/, "\\[").replace(/[\]]/, "\\]");
+            var regex = new RegExp("[\\?&]" + name + "=([^&#]*)"),
+            results = regex.exec(location.search);
+            return results === null ? "" : decodeURIComponent(results[1].replace(/\+/g, " "));
+        }
+
+        var getURL = getParameterByName('get');
+        var getIMG = getParameterByName('img');
+        var getKEY = getParameterByName('key');
+        var getKEY2 = getParameterByName('key2');
+        if (getURL == "") {alert('Vuelve a la pÃ¡gina anterior');}
+        var number;
+
+if (getURL == "QTNfQ2luZQ==" || getURL == "Rmxvd19NdXNpY19YUA=="  || getURL == "Rmxvd19NdXNpY18x" || getURL == "Rmxvd19NdXNpY18y" || getURL == "Rmxvd19NdXNpY18z" ||  getURL == "QUVIRA==" || getURL == "SG9sYV9UVg==" || getURL == "QVhOSEQ=" || getURL == "TVRWMDA=" || getURL == "V2FybmVySEQ=" || getURL == "R0VOX1RW" || getURL == "Rm94X1Nwb3J0c19QcmVtaXVuX0hE" || getURL == "VG9kb05vdGljaWFz" || getURL == "VHlDU3BvcnQ" || getURL == "QW1lcmljYTI0" || getURL == "QzVO" || getURL == "TGFfTmFjaW9u" || getURL == "Q3JvbmljYVRW" || getURL == "Q2FuYWxfOF9UdWN1bWFu" || getURL == "UGFyYWd1YXlfVFY=" || getURL == "UGFyYW1vdW50" || getURL == "Q29tZWR5Q2VudHJhbA" || getURL == "Rmxvd19NdXNpY18z" || getURL == "Qm9vbWVyYW5n" || getURL == "RHJlYW13b3Jrcw==" || getURL == "QW5pbWFsUGxhbmV0" || getURL == "SGlzdG9yeUhE" ||  getURL == "SUQ=" || getURL == "QnJhdm9UVg==" || getURL == "U29ueUhE" || getURL == "VHJ1VFY=" || getURL == "SEJPX1BPUA==" || getURL == "RGlzY292ZXJ5VHVyYm8=" || getURL == "RGlzbmV5SnI=" || getURL == "SW52ZXN0aWdhY2lvbl9QZXJpb2Rpc3RpY2E=" || getURL == "Rm94U3BvcnRzMl9VWQ==" || getURL == "RVNQTjQ=" || getURL == "Rm94U3BvcnRzM19VWQ==" || getURL == "RXZlbnRvc19IRF9VeQ==" || getURL == "VGVsZW11bmRvX0hE" || getURL == "RVNQTjNfVXktUHk=" || getURL == "QTNfU2VyaWVz" || getURL == "VVNBX05ldHdvcms=" || getURL == "RHNwb3J0c19VWQ==" || getURL == "RHNwb3J0czJfVVk=" || getURL == "RHNwb3J0c19QbHVzX1VZ") 
+number = 7;
+else if (getURL == "RVNQTjJfQXJn" || getURL == "Q2luZW1heA==" || getURL == "RXZlbnRvc18yX0hE" || getURL == "Q2FuYWxfOF9DQkE" || getURL == "MjZfVFZfSEQ" || getURL == "RGlwdXRhZG9zX1RW" || getURL == "QXJnZW50aW5pc2ltYQ" || getURL == "TWV0cm8" || getURL == "QkJDX1dvcmxkX05ld3M" || getURL == "VGhlYXRlcl9IRA==" || getURL == "R2xpdHo=" || getURL == "UXVpZXJvX0hE" || getURL == "RGlzY292ZXJ5X1dvcmxkX0hE" || getURL == "RXVyb2NoYW5uZWw=" || getURL == "RGlzY292ZXJ5X1NjaWVuY2U=" || getURL == "SU5DQUFfVHY=" || getURL == "VFY1X01vbmRl" || getURL == "TVRWX0hpdHM=" || getURL == "TVRWX0hE" || getURL == "Tmlja19Kcg==" || getURL == "VFZfRXNwYW5h" || getURL == "V09CSQ==" || getURL == "Vm9sdmVy" || getURL == "VGVsZXN1cg==" || getURL == "TGlmZXRpbWU=" || getURL == "QW50ZW5hXzM=" || getURL == "Rm94X05ld3M=" || getURL == "VHZfQ2hpbGU=" || getURL == "QU1DX1Nlcmllcw==" || getURL == "U3R1ZGlvX1VuaXZlcnNhbA==" || getURL == "SVNBVA==" || getURL == "U3VuX0NoYW5uZWw=" || getURL == "UkFJ" || getURL == "VmVudXM=" || getURL == "U2V4dHJlbWU" || getURL == "UGxheWJveQ" || getURL == "VE5UX1Nwb3J0c19IRA" || getURL == "VGVsZWZlSEQ=" || getURL == "Q2FuYWw3" || getURL == "RW5jdWVudHJv" || getURL == "VGVsZW1heA" || getURL == "TmV0X1RW" || getURL == "Q2FuYWxfMTJfQ0JB" || getURL == "RWxfR2FyYWdl" || getURL == "RmlsbV9BcnRz" || getURL == "VW5pdmVyc2FsX0NoYW5uZWxfSEQ=" || getURL == "RXVyb3BhX0V1cm9wYQ" || getURL == "RXVyb25ld3M=" || getURL == "Rm9vZF9OZXR3b3Jr" || getURL == "RV9FbnRlcnRhaW5tZW50X1RlbGV2aXNpb24=" || getURL == "Q00=" || getURL == "UEFLQV9QQUtB" || getURL == "SGlzdG9yeV8y" || getURL == "U3lGeQ==" || getURL == "VEJT" || getURL == "VENN"  || getURL == "SEJPXzI=" || getURL == "SEJPX1BsdXM=" || getURL == "SEJPX0ZhbWlseQ==" || getURL == "SEJPX0V4dHJlbWU=" || getURL == "SEJPX011bmRp" || getURL == "SEJPX1NpZ25hdHVyZQ==" || getURL == "Q2FuYWxfUnVyYWw="  || getURL == "VExD" || getURL == "Q2FuYWxfZGVfbGFfY2l1ZGFk" || getURL == "RGlzY292ZXJ5X0tpZHM="  || getURL == "SFRW" || getURL == "TkJBX1RW"  || getURL == "VW5pdmVyc2FsX0NpbmVtYQ=="  || getURL == "VW5pdmVyc2FsX0NvbWVkeQ==" || getURL == "dW5pdmVyc2FsX0NyaW1l"  || getURL == "VW5pdmVyc2FsX1ByZW1pZXJl" || getURL == "VW5pdmVyc2FsX1JlYWxpdHk="  || getURL == "RXZlbnRvc18yX0hE"  || getURL == "Q2FuYWxfZGVfbGFzX2VzdHJlbGxhcw==" || getURL == "S1pP"  || getURL == "R29sZGVu")
+number = 6; 
+else if (getURL == "QzlOX0M0")
+number = 5;
+else if (getURL == "RGlzY292ZXJ5SG9tZUhlYWx0aEhE" || getURL == "TmF0R2VvSEQ="  || getURL == "VE5UX0hEX0FyZw=="  || getURL == "VE5UU2VyaWVz" || getURL == "Q2FydG9vbk5ldHdvcms=" || getURL == "Tmlja2Vsb2Rlb24="  || getURL == "QWR1bHRfU3dpbQ==" || getURL == "RXZlbnRvczFIRA" || getURL == "VHlDX0ludGVybmFjaW9uYWw=" || getURL == "RFNwb3J0c18x" || getURL == "RFNwb3J0c18y") 
+number = 3;
+else if (getURL == "Q2FuYWxfNV9Sb3Nhcmlv" || getURL == "VEVMRUZVVFVST19DNA==" || getURL == "VGVsZWZlX05ldXF1ZW4=" || getURL == "VGVsZWZlX1NhbHRh" || getURL == "U05UX0M0" || getURL == "UEFSQVZJU0lPTl9DNA==" || getURL == "Tk9USUNJQVNfUFlfQzQ=" || getURL == "Tk9USUNJQVNfUFlfQzQ=" || getURL == "UEFSQVZJU0lPTl9DNA==" || getURL == "TEFfVEVMRV9DNA==" || getURL == "U1VSX1RWX0M0" || getURL == "Q2FuYWwxMlVSVQ==" || getURL == "Q2FuYWw0X1VSVQ==" || getURL == "SEJPSEQ="  || getURL == "Q2FuYWwxMF9VUlU=" || getURL == "UlBDX0M0" || getURL == "RVNQTjJfVVk=" || getURL == "RVNQTl9VWQ==")
+number = 4;
+else
+number = 3; 
+
+
+// FunciÃ³n para verificar si es Windows o Linux
+function isDesktopPC() {
+    const ua = navigator.userAgent.toLowerCase();
+
+    const isWindows = ua.includes('windows');
+    const isLinux = ua.includes('linux') && !ua.includes('android');
+    const isMac = ua.includes('macintosh') || ua.includes('mac os x');
+
+    const isMobile =
+        /mobile|tablet|iphone|ipad|ipod|android/.test(ua);
+
+    return (isWindows || isLinux || isMac) && !isMobile;
+}
+
+// FunciÃ³n para mostrar el mensaje de dispositivo no compatible
+function showUnsupportedDeviceMessage() {
+    const unsupportedMessage = document.createElement('div');
+    unsupportedMessage.classList.add('alert-card');
+    unsupportedMessage.innerHTML = `
+        <i class='bx bx-error-circle boxicon'></i>
+        <h2>Dispositivo no compatible</h2>
+        <p>Este contenido es compatible solo con PC. Por favor, usa un PC para visualizarlo.</p>
+    `;
+    document.body.appendChild(unsupportedMessage);
+}
+
+        // Verificar si es un dispositivo compatible antes de ejecutar el cÃ³digo principal
+        if (!isDesktopPC()) {
+    showUnsupportedDeviceMessage();
+      } else {
+var mt = [
+  {
+    cdn: "edge-live01-cte",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzNDQyIiwic2lwIjoiMTg2LjExMS43MC4zOSIsInBhdGgiOiIvbGl2ZS9jNmVkcy9NZXRyby9TQV9MaXZlX2Rhc2hfZW5jXy8iLCJzZXNzaW9uX2Nkbl9pZCI6IjAyMGY3MDc1ZTA2MjQ5ZWMiLCJzZXNzaW9uX2lkIjoiIiwiY2xpZW50X2lkIjoiIiwiZGV2aWNlX2lkIjoiIiwibWF4X3Nlc3Npb25zIjowLCJzZXNzaW9uX2R1cmF0aW9uIjowLCJ1cmwiOiJodHRwczovLzE4MS4xMi4zNi4xNTAiLCJhdWQiOiIyNTgiLCJzb3VyY2VzIjpbNzcsODUsMTQ0LDIxMCw4Niw4OF19.hyv6umm-1s_XgOnpLg7pFKSukLeQtKCq8ac1xpdb6eLnZfcCy14pmIrEDmdkqn92StscUCEAQJZWEov3tWP0dQ=="
+  },
+  {
+    cdn: "edge-live01-sl",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzMTI2Iiwic2lwIjoiODQuMjMzLjIzNC4yMDEiLCJwYXRoIjoiL2xpdmUvYzZlZHMvRGlzY292ZXJ5X1NjaWVuY2UvU0FfTGl2ZV9kYXNoX2VuY18vIiwic2Vzc2lvbl9jZG5faWQiOiI2ZjljYjI0MTdiYThjYjFjIiwic2Vzc2lvbl9pZCI6IiIsImNsaWVudF9pZCI6IiIsImRldmljZV9pZCI6IiIsIm1heF9zZXNzaW9ucyI6MCwic2Vzc2lvbl9kdXJhdGlvbiI6MCwidXJsIjoiaHR0cHM6Ly8xODEuMTIuMzYuMTUwIiwiYXVkIjoiMjQ1Iiwic291cmNlcyI6Wzg1LDE0NCwyMTAsODYsODhdfQ==.T37qw_obQ4HjDG4_mpoltCFN52cXlAlyE63tx51RQ22BBBBxtLzeyf2-yRn588MUGyjvyMdDGOlJ6D9gXVKXow=="
+  },
+  {
+    cdn: "edge-live02-hr",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzMTM4Iiwic2lwIjoiODQuMjMzLjIzNC4yMDEiLCJwYXRoIjoiL2xpdmUvYzNlZHMvRVNQTjJIRC9TQV9MaXZlX2Rhc2hfZW5jXy8iLCJzZXNzaW9uX2Nkbl9pZCI6ImM5MWM4MDMwYjUyOGY1YTkiLCJzZXNzaW9uX2lkIjoiIiwiY2xpZW50X2lkIjoiIiwiZGV2aWNlX2lkIjoiIiwibWF4X3Nlc3Npb25zIjowLCJzZXNzaW9uX2R1cmF0aW9uIjowLCJ1cmwiOiJodHRwczovLzIwMS4yMzUuNjYuMTE1IiwiYXVkIjoiMzQxIiwic291cmNlcyI6Wzg1LDE0NCwyMTAsODYsODhdfQ==.4Q6tLsQ4l7Vr7qTKnOVJ5iYIkTDriE8TpZ_a9u-Pz0hsyjgHYIiYfgpoCrSyY0pQG4I2xNV2x-KOCNIjiSQbxg=="
+  },
+  {
+    cdn: "edge-live03-bel",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzMjI5Iiwic2lwIjoiMTgxLjExLjIzOS4xNzYiLCJwYXRoIjoiL2xpdmUvYzNlZHMvRVNQTjMvU0FfTGl2ZV9kYXNoX2VuY18vIiwic2Vzc2lvbl9jZG5faWQiOiI4YzUwNjFmY2Y5MTYyYjdjIiwic2Vzc2lvbl9pZCI6IiIsImNsaWVudF9pZCI6IiIsImRldmljZV9pZCI6IiIsIm1heF9zZXNzaW9ucyI6MCwic2Vzc2lvbl9kdXJhdGlvbiI6MCwidXJsIjoiaHR0cHM6Ly8yMDEuMjM1LjY2LjExNSIsImF1ZCI6IjMzMiIsInNvdXJjZXMiOlsxMDUsODUsMTQ0LDIxMCw4Niw4OF19.BKZr2d9lr2lih9vTfFfpIMxMkbr0gPZwUrceCXOjKkJ6cXafp-6INH7eCW05mCi0eeLJAw0Ks_qqHHmGqFA2GA=="
+  },
+  {
+    cdn: "edge-live03-cen",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzNDA4Iiwic2lwIjoiMTY4LjEyMS4xMTYuMzIiLCJwYXRoIjoiL2xpdmUvYzZlZHMvRW5jdWVudHJvL1NBX0xpdmVfZGFzaF9lbmNfLyIsInNlc3Npb25fY2RuX2lkIjoiYmU3OGUzMmQ3N2E2MTMwMyIsInNlc3Npb25faWQiOiIiLCJjbGllbnRfaWQiOiIiLCJkZXZpY2VfaWQiOiIiLCJtYXhfc2Vzc2lvbnMiOjAsInNlc3Npb25fZHVyYXRpb24iOjAsInVybCI6Imh0dHBzOi8vMTgxLjEyLjM2LjE1MCIsImF1ZCI6IjI2OSIsInNvdXJjZXMiOls3Myw4NSwxNDQsMjEwLDg2LDg4XX0=.FvXjKo_MYFPDm86guLV9hr1sM_qT2cXlbfwAbpBY5d73t8i99qy2el4ia9mZg9dZihWliflL7sYItjbswruDcA=="
+  },
+  {
+    cdn: "edge-live03-hr",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzMTM2Iiwic2lwIjoiODQuMjMzLjIzNC4yMDEiLCJwYXRoIjoiL2xpdmUvYzdlZHMvSGlzdG9yeUhEL1NBX0xpdmVfZGFzaF9lbmNfLyIsInNlc3Npb25fY2RuX2lkIjoiZmEwMDk1NzI4ZDljOGEzOSIsInNlc3Npb25faWQiOiIiLCJjbGllbnRfaWQiOiIiLCJkZXZpY2VfaWQiOiIiLCJtYXhfc2Vzc2lvbnMiOjAsInNlc3Npb25fZHVyYXRpb24iOjAsInVybCI6Imh0dHBzOi8vMjAxLjIzNS42Ni4xMTUiLCJhdWQiOiIzNDIiLCJzb3VyY2VzIjpbODUsMTQ0LDIxMCw4Niw4OF19.ntfWYWg-wYRDdnDDmKcEQSudhtONIoke6p2v5n9vl0WV_AslA_LunQBHN0KcKmo1lDQLQw8ApaD6REGAE-jlzw=="
+  },
+  {
+    cdn: "edge-live03-sl",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzMTI4Iiwic2lwIjoiODQuMjMzLjIzNC4yMDEiLCJwYXRoIjoiL2xpdmUvYzZlZHMvTVRWX0hEL1NBX0xpdmVfZGFzaF9lbmNfLyIsInNlc3Npb25fY2RuX2lkIjoiYzU1MWJiMzE1MTUzNWM4NiIsInNlc3Npb25faWQiOiIiLCJjbGllbnRfaWQiOiIiLCJkZXZpY2VfaWQiOiIiLCJtYXhfc2Vzc2lvbnMiOjAsInNlc3Npb25fZHVyYXRpb24iOjAsInVybCI6Imh0dHBzOi8vMTgxLjEyLjM2LjE1MCIsImF1ZCI6IjM2MiIsInNvdXJjZXMiOls4NSwxNDQsMjEwLDg2LDg4XX0=.WGuNH53qv9MExZJ1TIfgQnJ6uDJzKEYjB6d65XCzjVzcaIA38gl-K_YwMuKuzvJwBpRrYLq3cAONiyhxNp2Plw=="
+  },
+  {
+    cdn: "edge-live04-bel",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzNDk1Iiwic2lwIjoiMTgxLjIyOS4xNjcuMTAzIiwicGF0aCI6Ii9saXZlL2M2ZWRzL1ROVF9TcG9ydHNfSEQvU0FfTGl2ZV9kYXNoX2VuY18vIiwic2Vzc2lvbl9jZG5faWQiOiJjZjA5YTcwMjRjNDk3Mzc4Iiwic2Vzc2lvbl9pZCI6IiIsImNsaWVudF9pZCI6IiIsImRldmljZV9pZCI6IiIsIm1heF9zZXNzaW9ucyI6MCwic2Vzc2lvbl9kdXJhdGlvbiI6MCwidXJsIjoiaHR0cHM6Ly8yMDEuMjM1LjY2LjEyMiIsImF1ZCI6IjE5OCIsInNvdXJjZXMiOlsxMDUsODUsMTQ0LDIxMCw4Niw4OF19.NgouyYRS4KMZj8O_2o7U-bBFXn5_e8jc1om-v_q1Y3-ToVQZzmxW0Gqi2XFX2v7w99ktlpvmHoUDEtcGkPrSWw=="
+  },
+  {
+    cdn: "edge-live04-hr",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzMTM2Iiwic2lwIjoiODQuMjMzLjIzNC4yMDEiLCJwYXRoIjoiL2xpdmUvYzRlZHMvRm94X1Nwb3J0c19QcmVtaXVuX0hEL1NBX0xpdmVfZGFzaF9lbmNfLyIsInNlc3Npb25fY2RuX2lkIjoiODgxODNkNmUxNGFhZDYyOCIsInNlc3Npb25faWQiOiIiLCJjbGllbnRfaWQiOiIiLCJkZXZpY2VfaWQiOiIiLCJtYXhfc2Vzc2lvbnMiOjAsInNlc3Npb25fZHVyYXRpb24iOjAsInVybCI6Imh0dHBzOi8vMjAxLjIzNS42Ni4xMTUiLCJhdWQiOiIzMTAiLCJzb3VyY2VzIjpbODUsMTQ0LDIxMCw4Niw4OF19._9Ru9iIwnVVXEj_edqUS-ltw31osfQZk6zw1OjZLbVxAFEA_JsFtNojhZ4F9iQwpvUhQ9l2IuZqI61SIcC3ZqQ=="
+  },
+  {
+    cdn: "edge-live04-sl",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzMTMwIiwic2lwIjoiODQuMjMzLjIzNC4yMDEiLCJwYXRoIjoiL2xpdmUvYzNlZHMvVGVsZWN1ci9TQV9MaXZlX2Rhc2hfZW5jXy8iLCJzZXNzaW9uX2Nkbl9pZCI6ImFjZjc0YTYxZmUyMDZiNGMiLCJzZXNzaW9uX2lkIjoiIiwiY2xpZW50X2lkIjoiIiwiZGV2aWNlX2lkIjoiIiwibWF4X3Nlc3Npb25zIjowLCJzZXNzaW9uX2R1cmF0aW9uIjowLCJ1cmwiOiJodHRwczovLzE4MS4xMi4zNi4xNTAiLCJhdWQiOiIzNjMiLCJzb3VyY2VzIjpbODUsMTQ0LDIxMCw4Niw4OF19.8lFRbSgbYkkIj3lljiLXSqFCbCzmY_R4zq2_6sZUqz0WYLY1h9QP51Nd6uuLXM8nFY_mpLAbARNPM1DuUuMqKQ=="
+  },
+  {
+    cdn: "edge-live05-bel",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzNTQ4Iiwic2lwIjoiMTg2LjE1My4yNDkuMTQ1IiwicGF0aCI6Ii9saXZlL2M2ZWRzL0Rpc2NvdmVyeV9TY2llbmNlL1NBX0xpdmVfZGFzaF9lbmNfLyIsInNlc3Npb25fY2RuX2lkIjoiMDQ2NjZjNjdiNmQ1Yzg3NCIsInNlc3Npb25faWQiOiIiLCJjbGllbnRfaWQiOiIiLCJkZXZpY2VfaWQiOiIiLCJtYXhfc2Vzc2lvbnMiOjAsInNlc3Npb25fZHVyYXRpb24iOjAsInVybCI6Imh0dHBzOi8vMTgxLjEyLjM2LjE1MCIsImF1ZCI6IjMzMSIsInNvdXJjZXMiOlsxMDUsODUsMTQ0LDIxMCw4Niw4OF19.l5lC5RE6Ansq7D7pl50GrurXNuOklzIO9uLqoG58R4XFOSOZ3FzUDva34yK3FS2Vi48t2Tx0iNSkUhNxDCDJfw=="
+  },
+  {
+    cdn: "edge-live05-sl",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzMTM3Iiwic2lwIjoiODQuMjMzLjIzNC4yMDEiLCJwYXRoIjoiL2xpdmUvYzZlZHMvTmlja19Kci9TQV9MaXZlX2Rhc2hfZW5jXy8iLCJzZXNzaW9uX2Nkbl9pZCI6ImNhZmJmODhkZmNlOWI2YWIiLCJzZXNzaW9uX2lkIjoiIiwiY2xpZW50X2lkIjoiIiwiZGV2aWNlX2lkIjoiIiwibWF4X3Nlc3Npb25zIjowLCJzZXNzaW9uX2R1cmF0aW9uIjowLCJ1cmwiOiJodHRwczovLzIwMS4yMzUuNjYuMTE1IiwiYXVkIjoiMzI0Iiwic291cmNlcyI6Wzg1LDE0NCwyMTAsODYsODhdfQ==.dSO0ImMnQdLbMFriegO-8GkubR3D7cXHcpCT4pmGGK5Gkhs4wnekC5KOOcXaJYxVgy27Dnn9uoOYExFrir0NOg=="
+  },
+  {
+    cdn: "edge-live07-hr",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzMzMzIiwic2lwIjoiMTc5LjYxLjgxLjMiLCJwYXRoIjoiL2xpdmUvYzZlZHMvQ2FuYWw3L1NBX0xpdmVfZGFzaF9lbmNfLyIsInNlc3Npb25fY2RuX2lkIjoiYjhjNDFlNTAxYzA5YTcyNyIsInNlc3Npb25faWQiOiIiLCJjbGllbnRfaWQiOiIiLCJkZXZpY2VfaWQiOiIiLCJtYXhfc2Vzc2lvbnMiOjAsInNlc3Npb25fZHVyYXRpb24iOjAsInVybCI6Imh0dHBzOi8vMjAxLjIzNS42Ni4xMTUiLCJhdWQiOiIzMTEiLCJzb3VyY2VzIjpbODUsMTQ0LDIxMCw4Niw4OF19.wpmwjNCeDm2ASX9oXDKkJTKgaXY3krUCB-rSXAiNMn6Wacr_ZOVNCqGTNHRZM1us4VtFllm9jFm_iRH-7PCqAg=="
+  },
+  {
+    cdn: "edge-live08-sl",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzMTQwIiwic2lwIjoiODQuMjMzLjIzNC4yMDEiLCJwYXRoIjoiL2xpdmUvYzZlZHMvdW5pdmVyc2FsX0NyaW1lL1NBX0xpdmVfZGFzaF9lbmNfLyIsInNlc3Npb25fY2RuX2lkIjoiNzVjNjJiMzhlMzVkZjI4MSIsInNlc3Npb25faWQiOiIiLCJjbGllbnRfaWQiOiIiLCJkZXZpY2VfaWQiOiIiLCJtYXhfc2Vzc2lvbnMiOjAsInNlc3Npb25fZHVyYXRpb24iOjAsInVybCI6Imh0dHBzOi8vMjAxLjIzNS42Ni4xMTUiLCJhdWQiOiIzMTYiLCJzb3VyY2VzIjpbODUsMTQ0LDIxMCw4Niw4OF19.Tnad6BmBHrnXweMSJ5XsUw3hNxPlFM-ZCWkLuRX2AeJWw3GmAIJV2NN-APBJtxPZLajAHGs0hopamRGlkDDkTg=="
+  },
+  {
+    cdn: "edge-live09-hr",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzMTQxIiwic2lwIjoiODQuMjMzLjIzNC4yMDEiLCJwYXRoIjoiL2xpdmUvYzdlZHMvRVNQTjQvU0FfTGl2ZV9kYXNoX2VuY18vIiwic2Vzc2lvbl9jZG5faWQiOiJkYWQ3YmJkNWUxODhmOTYwIiwic2Vzc2lvbl9pZCI6IiIsImNsaWVudF9pZCI6IiIsImRldmljZV9pZCI6IiIsIm1heF9zZXNzaW9ucyI6MCwic2Vzc2lvbl9kdXJhdGlvbiI6MCwidXJsIjoiaHR0cHM6Ly8yMDEuMjM1LjY2LjExNSIsImF1ZCI6IjMxNCIsInNvdXJjZXMiOls4NSwxNDQsMjEwLDg2LDg4XX0=.CCc4Bwyv9nzC6IDztDxLrYQx0zZM47AFysMUdT-SPThYzIN6YUp7Lv5cRn1VHN1Hj2o2GtwLGVDVAyzqO28Ahw=="
+  },
+  {
+    cdn: "edge-live10-hr",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzNTIwIiwic2lwIjoiMTkwLjEzNy43NS4xODIiLCJwYXRoIjoiL2xpdmUvYzZlZHMvRVNQTjJfQXJnL1NBX0xpdmVfZGFzaF9lbmNfLyIsInNlc3Npb25fY2RuX2lkIjoiMWVmNjMwMmM0YTBkY2JmNyIsInNlc3Npb25faWQiOiIiLCJjbGllbnRfaWQiOiIiLCJkZXZpY2VfaWQiOiIiLCJtYXhfc2Vzc2lvbnMiOjAsInNlc3Npb25fZHVyYXRpb24iOjAsInVybCI6Imh0dHBzOi8vMTgxLjEyLjM2LjE1MCIsImF1ZCI6IjMxNSIsInNvdXJjZXMiOls4NSwxNDQsMjEwLDg2LDg4XX0=.gqOm1zjM2f1OHB6JgJDjTE6Y7XxhVLkxFdHy_gMUwZyRpvYvRjMGmgvjhATO1JBWbnbOPmYlZiXY1DrXYal9IQ=="
+  },
+  {
+    cdn: "edge-live11-hr",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzMTMwIiwic2lwIjoiODQuMjMzLjIzNC4yMDEiLCJwYXRoIjoiL2xpdmUvYzZlZHMvQW50ZW5hXzMvU0FfTGl2ZV9kYXNoX2VuY18vIiwic2Vzc2lvbl9jZG5faWQiOiJhYWE1ZTc5YzhkNGMzODIxIiwic2Vzc2lvbl9pZCI6IiIsImNsaWVudF9pZCI6IiIsImRldmljZV9pZCI6IiIsIm1heF9zZXNzaW9ucyI6MCwic2Vzc2lvbl9kdXJhdGlvbiI6MCwidXJsIjoiaHR0cHM6Ly8xODEuMTIuMzYuMTUwIiwiYXVkIjoiNjIiLCJzb3VyY2VzIjpbODUsMTQ0LDIxMCw4Niw4OF19.2fNX3JzOE-IuBX5X9jkq80lCtSll_bcW_3i0fm1jDdvQMv1IrtRtVjGolqOjRvhx4wPnyoT8HsUCOO1JoW0arw=="
+  },
+  {
+    cdn: "edge-live12-hr",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzMTI0Iiwic2lwIjoiODQuMjMzLjIzNC4yMDEiLCJwYXRoIjoiL2xpdmUvYzZlZHMvR2xpdHovU0FfTGl2ZV9kYXNoX2VuY18vIiwic2Vzc2lvbl9jZG5faWQiOiJmZDI3OWFmNjhjYjdkYzMzIiwic2Vzc2lvbl9pZCI6IiIsImNsaWVudF9pZCI6IiIsImRldmljZV9pZCI6IiIsIm1heF9zZXNzaW9ucyI6MCwic2Vzc2lvbl9kdXJhdGlvbiI6MCwidXJsIjoiaHR0cHM6Ly8xODEuMTIuMzYuMTUwIiwiYXVkIjoiNjUiLCJzb3VyY2VzIjpbODUsMTQ0LDIxMCw4Niw4OF19.sYSe-ay2lJy7a0EX1foGoT5vHv4JKVuzw4ppVBr6pKgOO4Kc7zMFhQXBbuOPMv3q5PdovVDTmMTgTabbubQafA=="
+  },
+  {
+    cdn: "edge-live13-hr",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzMTI1Iiwic2lwIjoiODQuMjMzLjIzNC4yMDEiLCJwYXRoIjoiL2xpdmUvYzZlZHMvUXVpZXJvX0hEL1NBX0xpdmVfZGFzaF9lbmNfLyIsInNlc3Npb25fY2RuX2lkIjoiZTM2NGY0YzcyMThjZmNmMSIsInNlc3Npb25faWQiOiIiLCJjbGllbnRfaWQiOiIiLCJkZXZpY2VfaWQiOiIiLCJtYXhfc2Vzc2lvbnMiOjAsInNlc3Npb25fZHVyYXRpb24iOjAsInVybCI6Imh0dHBzOi8vMTgxLjEyLjM2LjE1MCIsImF1ZCI6IjY2Iiwic291cmNlcyI6Wzg1LDE0NCwyMTAsODYsODhdfQ==.p3cOBHRuyeYEjcA404E0LnZpH2MVASVp8SyLuZawHFTS93TW7yNlAPziUhf4NRJpKd4BfMgWfaf38eb5-j5w1Q=="
+  },
+  {
+    cdn: "edge-live15-hr",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzMTI2Iiwic2lwIjoiODQuMjMzLjIzNC4yMDEiLCJwYXRoIjoiL2xpdmUvYzZlZHMvSU5DQUFfVHYvU0FfTGl2ZV9kYXNoX2VuY18vIiwic2Vzc2lvbl9jZG5faWQiOiI5OTcyZTQ1MGNjYmMxZTk3Iiwic2Vzc2lvbl9pZCI6IiIsImNsaWVudF9pZCI6IiIsImRldmljZV9pZCI6IiIsIm1heF9zZXNzaW9ucyI6MCwic2Vzc2lvbl9kdXJhdGlvbiI6MCwidXJsIjoiaHR0cHM6Ly8xODEuMTIuMzYuMTUwIiwiYXVkIjoiNTgiLCJzb3VyY2VzIjpbODUsMTQ0LDIxMCw4Niw4OF19.3n0CUv4J5332NFmR_IzrSjcN7hkYIqfetn-KoWm_zgaDm1_ujYcy66ZN-qth35BztHUHmnFJZCtCT52pjffIgA=="
+  },
+  {
+    cdn: "edge-live15-sl",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzNDk5Iiwic2lwIjoiMTg2LjIzLjExNi4zNyIsInBhdGgiOiIvbGl2ZS9jNmVkcy9UTlRfU3BvcnRzX0hEL1NBX0xpdmVfZGFzaF9lbmNfLyIsInNlc3Npb25fY2RuX2lkIjoiMGRmYzczMGIwNzJmYTFkZSIsInNlc3Npb25faWQiOiIiLCJjbGllbnRfaWQiOiIiLCJkZXZpY2VfaWQiOiIiLCJtYXhfc2Vzc2lvbnMiOjAsInNlc3Npb25fZHVyYXRpb24iOjAsInVybCI6Imh0dHBzOi8vMjAxLjIzNS42Ni4xMjIiLCJhdWQiOiIxMDgiLCJzb3VyY2VzIjpbODUsMTQ0LDIxMCw4Niw4OF19.xc7OCdGSAkmdO6HA3E8USfAS-yKxZ6EcFnk1vBIN_xs2XSDd18O_JKBgAusd5myrfQ544JH8DwDY4lsvE2r9_Q=="
+  },
+  {
+    cdn: "edge-live16-sl",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzNDQ4Iiwic2lwIjoiMTQ4LjIyNy4xMjEuMjA1IiwicGF0aCI6Ii9saXZlL2M2ZWRzL01ldHJvL1NBX0xpdmVfZGFzaF9lbmNfLyIsInNlc3Npb25fY2RuX2lkIjoiMjU0N2UxMWNjMmRjNTNiNyIsInNlc3Npb25faWQiOiIiLCJjbGllbnRfaWQiOiIiLCJkZXZpY2VfaWQiOiIiLCJtYXhfc2Vzc2lvbnMiOjAsInNlc3Npb25fZHVyYXRpb24iOjAsInVybCI6Imh0dHBzOi8vMTgxLjEyLjM2LjE1MCIsImF1ZCI6IjEwNSIsInNvdXJjZXMiOls4NSwxNDQsMjEwLDg2LDg4XX0=.KjFbxpT2H5Sdt-SeG7Pz2RRb3adyutQKcywqCwmQ4NJB9VplaxyPsVraSDrbdjQ-MsQji7q6ZHsELuumGpNWAQ=="
+  },
+  {
+    cdn: "edge-live17-sl",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzMjAyIiwic2lwIjoiMTg2LjEwOS4xODAuMTA3IiwicGF0aCI6Ii9saXZlL2MzZWRzL01hZ2F6aW5lL1NBX0xpdmVfZGFzaF9lbmNfLyIsInNlc3Npb25fY2RuX2lkIjoiNjQyMTNhMTI3MGI4YzZhYSIsInNlc3Npb25faWQiOiIiLCJjbGllbnRfaWQiOiIiLCJkZXZpY2VfaWQiOiIiLCJtYXhfc2Vzc2lvbnMiOjAsInNlc3Npb25fZHVyYXRpb24iOjAsInVybCI6Imh0dHBzOi8vMjAxLjIzNS42Ni4xMjIiLCJhdWQiOiIxMDYiLCJzb3VyY2VzIjpbODUsMTQ0LDIxMCw4Niw4OF19.gyZYiAWHXxI9o07jdJDkeUwbwEpbDsJBEpZV_ZsLNUGtcCSWHAxkAAMQ2yXPtKYbT6SZVBreXTk-uqBmfVFt4A=="
+  },
+  {
+    cdn: "edge-live18-hr",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzMzc1Iiwic2lwIjoiMTg2LjEzLjE3LjE4NCIsInBhdGgiOiIvbGl2ZS9jNmVkcy9EaXB1dGFkb3NfVFYvU0FfTGl2ZV9kYXNoX2VuY18vIiwic2Vzc2lvbl9jZG5faWQiOiIyMDVkYzhiZWYzYmQyMTFmIiwic2Vzc2lvbl9pZCI6IiIsImNsaWVudF9pZCI6IiIsImRldmljZV9pZCI6IiIsIm1heF9zZXNzaW9ucyI6MCwic2Vzc2lvbl9kdXJhdGlvbiI6MCwidXJsIjoiaHR0cHM6Ly8yMDEuMjM1LjY2LjEyMiIsImF1ZCI6IjM0NCIsInNvdXJjZXMiOls4NSwxNDQsMjEwLDg2LDg4XX0=.d7RUPWkRdRn1gr5FTh9W8_ndP775WJ4P-e-sP49I9jOsecJjRy4gF_2Zr0rES5y8idjbpCHziHayWa_fjSHb2w=="
+  },
+  {
+    cdn: "edge-live18-sl",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzMTI4Iiwic2lwIjoiODQuMjMzLjIzNC4yMDEiLCJwYXRoIjoiL2xpdmUvYzZlZHMvTmlja19Kci9TQV9MaXZlX2Rhc2hfZW5jXy8iLCJzZXNzaW9uX2Nkbl9pZCI6ImQ5MGI2MmE0YjM5ZWQyNGMiLCJzZXNzaW9uX2lkIjoiIiwiY2xpZW50X2lkIjoiIiwiZGV2aWNlX2lkIjoiIiwibWF4X3Nlc3Npb25zIjowLCJzZXNzaW9uX2R1cmF0aW9uIjowLCJ1cmwiOiJodHRwczovLzE4MS4xMi4zNi4xNTAiLCJhdWQiOiIyMzEiLCJzb3VyY2VzIjpbODUsMTQ0LDIxMCw4Niw4OF19.g05AoaQ3AIQH5HAo0ElJWf4dbrDBfsu1_6HtwN3tRFxFKdLSPMy6PdX9XcE8s9det2OhzfuirYkifGC-AjIKCw=="
+  },
+  {
+    cdn: "edge-live19-hr",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzMTI1Iiwic2lwIjoiODQuMjMzLjIzNC4yMDEiLCJwYXRoIjoiL2xpdmUvYzZlZHMvRGlzY292ZXJ5X1dvcmxkX0hEL1NBX0xpdmVfZGFzaF9lbmNfLyIsInNlc3Npb25fY2RuX2lkIjoiMjkwNjk2YWQ1YTYxMGI4OCIsInNlc3Npb25faWQiOiIiLCJjbGllbnRfaWQiOiIiLCJkZXZpY2VfaWQiOiIiLCJtYXhfc2Vzc2lvbnMiOjAsInNlc3Npb25fZHVyYXRpb24iOjAsInVybCI6Imh0dHBzOi8vMTgxLjEyLjM2LjE1MCIsImF1ZCI6IjM0NSIsInNvdXJjZXMiOls4NSwxNDQsMjEwLDg2LDg4XX0=.gQIDy__T2ONg5A-5dt7Y7lJAMHm2rEL1GGUygVL5RGsByiFab2PFdozA6Vt7tOyHGygDKfVa_C1dCXzu44fmNQ=="
+  },
+  {
+    cdn: "edge-live19-sl",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzMTI5Iiwic2lwIjoiODQuMjMzLjIzNC4yMDEiLCJwYXRoIjoiL2xpdmUvYzZlZHMvV09CSS9TQV9MaXZlX2Rhc2hfZW5jXy8iLCJzZXNzaW9uX2Nkbl9pZCI6ImY4ZDEzYjJlOWI0MTM4NmUiLCJzZXNzaW9uX2lkIjoiIiwiY2xpZW50X2lkIjoiIiwiZGV2aWNlX2lkIjoiIiwibWF4X3Nlc3Npb25zIjowLCJzZXNzaW9uX2R1cmF0aW9uIjowLCJ1cmwiOiJodHRwczovLzE4MS4xMi4zNi4xNTAiLCJhdWQiOiIzMTciLCJzb3VyY2VzIjpbODUsMTQ0LDIxMCw4Niw4OF19._uWeJw8Na2mA1vJmGzirUpOW8UzDRcxLT1K1kbOUKsmpEp7fwil32jk_eAFF9WM6hFtgd7Hn7xa8nMSTmyotCQ=="
+  },
+  {
+    cdn: "edge-live23-sl",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzMTI0Iiwic2lwIjoiODQuMjMzLjIzNC4yMDEiLCJwYXRoIjoiL2xpdmUvYzZlZHMvVGhlYXRlcl9IRC9TQV9MaXZlX2Rhc2hfZW5jXy8iLCJzZXNzaW9uX2Nkbl9pZCI6ImQ0NGUyOTA5YjdlNGY4ZTciLCJzZXNzaW9uX2lkIjoiIiwiY2xpZW50X2lkIjoiIiwiZGV2aWNlX2lkIjoiIiwibWF4X3Nlc3Npb25zIjowLCJzZXNzaW9uX2R1cmF0aW9uIjowLCJ1cmwiOiJodHRwczovLzE4MS4xMi4zNi4xNTAiLCJhdWQiOiIzNTMiLCJzb3VyY2VzIjpbODUsMTQ0LDIxMCw4Niw4OF19.qG6PO3guKFwqY-PXaM6xdnxvomxJJYQaQpkad75I0mdWeMJpvP4kRwh7IHfBHAm4Si-tixvjTTnImjmYFrbRsA=="
+  },
+  {
+    cdn: "edge-live31-hr",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzMTQyIiwic2lwIjoiODQuMjMzLjIzNC4yMDEiLCJwYXRoIjoiL2xpdmUvYzZlZHMvUEFLQV9QQUtBL1NBX0xpdmVfZGFzaF9lbmNfLyIsInNlc3Npb25fY2RuX2lkIjoiNDBkNzcyMWQyMTcyMjE5OSIsInNlc3Npb25faWQiOiIiLCJjbGllbnRfaWQiOiIiLCJkZXZpY2VfaWQiOiIiLCJtYXhfc2Vzc2lvbnMiOjAsInNlc3Npb25fZHVyYXRpb24iOjAsInVybCI6Imh0dHBzOi8vMjAxLjIzNS42Ni4xMTUiLCJhdWQiOiI3OCIsInNvdXJjZXMiOls4NSwxNDQsMjEwLDg2LDg4XX0=.11FLg1D-0KWmN5fgihN7pkTB_Q86NU3Mk2hcE1tWjwIlYVBOZ_i0LUPAggfeJcFo0COhqcB-2eyJWVRR6C9oxg=="
+  },
+  {
+    cdn: "edge-live32-hr",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzMTM2Iiwic2lwIjoiODQuMjMzLjIzNC4yMDEiLCJwYXRoIjoiL2xpdmUvYzVlZHMvQzlOX0M0L1NBX0xpdmVfZGFzaF9lbmNfLyIsInNlc3Npb25fY2RuX2lkIjoiYzZhN2ExNTE0NzY4ZDk2NCIsInNlc3Npb25faWQiOiIiLCJjbGllbnRfaWQiOiIiLCJkZXZpY2VfaWQiOiIiLCJtYXhfc2Vzc2lvbnMiOjAsInNlc3Npb25fZHVyYXRpb24iOjAsInVybCI6Imh0dHBzOi8vMjAxLjIzNS42Ni4xMTUiLCJhdWQiOiI1OSIsInNvdXJjZXMiOls4NSwxNDQsMjEwLDg2LDg4XX0=.HxNoIEBnbNBWspbkYaTUkJrbw0jJt-qhhXUZzj59vGYud-TQssuUUztT1_gk2bAfgoOqLUzQP0a7FJMgibIIVg=="
+  },
+  {
+    cdn: "edge-live32-sl",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzMTI1Iiwic2lwIjoiODQuMjMzLjIzNC4yMDEiLCJwYXRoIjoiL2xpdmUvYzZlZHMvRXVyb2NoYW5uZWwvU0FfTGl2ZV9kYXNoX2VuY18vIiwic2Vzc2lvbl9jZG5faWQiOiJlMmM4MDg5ZjdlNjNjOTcwIiwic2Vzc2lvbl9pZCI6IiIsImNsaWVudF9pZCI6IiIsImRldmljZV9pZCI6IiIsIm1heF9zZXNzaW9ucyI6MCwic2Vzc2lvbl9kdXJhdGlvbiI6MCwidXJsIjoiaHR0cHM6Ly8xODEuMTIuMzYuMTUwIiwiYXVkIjoiMTAwIiwic291cmNlcyI6Wzg1LDE0NCwyMTAsODYsODhdfQ==.ZWNLz2V572jXNzZzCP7QKgkWMLk7Bo1X3mErUkj7YCyKLm3Z1bXjUNBy4lcfwDFQUYhmQTRVq-mpHOSEQdCh7A=="
+  },
+  {
+    cdn: "edge-mix01-bua",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzMjg3Iiwic2lwIjoiMTkwLjEzOS4xMjguMjQ0IiwicGF0aCI6Ii9saXZlL2MzZWRzL0ZveFNwb3J0czNIRC9TQV9MaXZlX2Rhc2hfZW5jXy8iLCJzZXNzaW9uX2Nkbl9pZCI6ImE4NWIxYTRmOWQ2MTlmMDEiLCJzZXNzaW9uX2lkIjoiIiwiY2xpZW50X2lkIjoiIiwiZGV2aWNlX2lkIjoiIiwibWF4X3Nlc3Npb25zIjowLCJzZXNzaW9uX2R1cmF0aW9uIjowLCJ1cmwiOiJodHRwczovLzIwMS4yMzUuNjYuMTE1IiwiYXVkIjoiMTczIiwic291cmNlcyI6Wzc1LDg1LDE0NCwyMTAsODYsODhdfQ==.u1cR2hAkl_JZeBUGM-_HGYY4YJhGR7vvHHYmM8cShAsSRKlJJyRwhpGrymaiGdF9yHJ6zyV1zTgJwuCaUjYz2Q=="
+  },
+  {
+    cdn: "edge-mix01-mus",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzNDkwIiwic2lwIjoiMTkwLjUyLjM4LjIzOCIsInBhdGgiOiIvbGl2ZS9jNmVkcy9DYW5hbF9SdXJhbC9TQV9MaXZlX2Rhc2hfZW5jXy8iLCJzZXNzaW9uX2Nkbl9pZCI6IjgwMDRkMWI5ZGNkZjliMzciLCJzZXNzaW9uX2lkIjoiIiwiY2xpZW50X2lkIjoiIiwiZGV2aWNlX2lkIjoiIiwibWF4X3Nlc3Npb25zIjowLCJzZXNzaW9uX2R1cmF0aW9uIjowLCJ1cmwiOiJodHRwczovLzIwMS4yMzUuNjYuMTIyIiwiYXVkIjoiMTM2Iiwic291cmNlcyI6Wzc1LDg1LDE0NCwyMTAsODYsODhdfQ==.KG9VoDbJ0wTmTdtw2FEIvSdRloRDg-m-F8TLn4MJlwpF2S68Qm5T3972NSuCNzLyFslpoMxIP77lvp_e7ivpOQ=="
+  },
+  {
+    cdn: "edge-mix03-bua",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzNTI1Iiwic2lwIjoiMTc5LjYyLjIwNy41OCIsInBhdGgiOiIvbGl2ZS9jNmVkcy9OQkFfVFYvU0FfTGl2ZV9kYXNoX2VuY18vIiwic2Vzc2lvbl9jZG5faWQiOiJkNjE4NjE0ZGRlOTk3NzEyIiwic2Vzc2lvbl9pZCI6IiIsImNsaWVudF9pZCI6IiIsImRldmljZV9pZCI6IiIsIm1heF9zZXNzaW9ucyI6MCwic2Vzc2lvbl9kdXJhdGlvbiI6MCwidXJsIjoiaHR0cHM6Ly8xODEuMTIuMzYuMTUwIiwiYXVkIjoiMzI1Iiwic291cmNlcyI6Wzc1LDg1LDE0NCwyMTAsODYsODhdfQ==.uAJ4x97kg6p_IPAXkqGo2Yj-WYZ2lNU-Td9bgUX1hzbQjEhsZxpCBILkxMq0kihv5gTcM1RxMmvf4uIKIomYMw=="
+  },
+  {
+    cdn: "edge-mix03-coe",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzMzY2Iiwic2lwIjoiMTkwLjI0NC4zMS42MCIsInBhdGgiOiIvbGl2ZS9jNmVkcy9EaXB1dGFkb3NfVFYvU0FfTGl2ZV9kYXNoX2VuY18vIiwic2Vzc2lvbl9jZG5faWQiOiJmMTc0YjdmZWU4MGM4MTIwIiwic2Vzc2lvbl9pZCI6IiIsImNsaWVudF9pZCI6IiIsImRldmljZV9pZCI6IiIsIm1heF9zZXNzaW9ucyI6MCwic2Vzc2lvbl9kdXJhdGlvbiI6MCwidXJsIjoiaHR0cHM6Ly8yMDEuMjM1LjY2LjEyMiIsImF1ZCI6IjEyMSIsInNvdXJjZXMiOls3Myw4NSwxNDQsMjEwLDg2LDg4XX0=.M4-FbnbN1h2MZTP6jLAnka09XR3M29VXmcgux3mO859FE4WBYBoLpPlVNaR46_Y7pORTYTyXx1zRt9p10PQf4A=="
+  },
+  {
+    cdn: "edge-mix03-cte",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzNTE1Iiwic2lwIjoiMTM4LjIxOS42MS4xMDQiLCJwYXRoIjoiL2xpdmUvYzZlZHMvRVNQTjJfQXJnL1NBX0xpdmVfZGFzaF9lbmNfLyIsInNlc3Npb25fY2RuX2lkIjoiZWJiZTRjZWZmMTA2MTNjMiIsInNlc3Npb25faWQiOiIiLCJjbGllbnRfaWQiOiIiLCJkZXZpY2VfaWQiOiIiLCJtYXhfc2Vzc2lvbnMiOjAsInNlc3Npb25fZHVyYXRpb24iOjAsInVybCI6Imh0dHBzOi8vMTgxLjEyLjM2LjE1MCIsImF1ZCI6IjMyOCIsInNvdXJjZXMiOls3Nyw4NSwxNDQsMjEwLDg2LDg4XX0=.YtMsiqBSJ3cACBjpj4FD2uqhCnZkMeM6uQCZqvd8xif8Y_ZRr3bqxFB67pqDryeK9-ofzj3wfiPN9SK6oZ4LIQ=="
+  },
+  {
+    cdn: "edge-mix04-coe",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzNTEwIiwic2lwIjoiMTkwLjExMi4xMTAuMTE4IiwicGF0aCI6Ii9saXZlL2M2ZWRzL0VTUE4yX0FyZy9TQV9MaXZlX2Rhc2hfZW5jXy8iLCJzZXNzaW9uX2Nkbl9pZCI6ImU2ODdkYjZjZjRkZjEzYzAiLCJzZXNzaW9uX2lkIjoiIiwiY2xpZW50X2lkIjoiIiwiZGV2aWNlX2lkIjoiIiwibWF4X3Nlc3Npb25zIjowLCJzZXNzaW9uX2R1cmF0aW9uIjowLCJ1cmwiOiJodHRwczovLzE4MS4xMi4zNi4xNTAiLCJhdWQiOiIyNjQiLCJzb3VyY2VzIjpbNzMsODUsMTQ0LDIxMCw4Niw4OF19.dYBiu57hpEYP4AHAfa1bOqChotnbyIy8DTK_TlFpxW0Fjw1G3iE1WIFgUWFHVvYdtDjDXeq_pqpmpC6Pvy0lqA=="
+  },
+  {
+    cdn: "edge-mix04-cte",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzMTk1Iiwic2lwIjoiMTcwLjE1MC40NS4xMjQiLCJwYXRoIjoiL2xpdmUvYzNlZHMvTWFnYXppbmUvU0FfTGl2ZV9kYXNoX2VuY18vIiwic2Vzc2lvbl9jZG5faWQiOiI4ZmQzMGMwNzdlZDgwMDYyIiwic2Vzc2lvbl9pZCI6IiIsImNsaWVudF9pZCI6IiIsImRldmljZV9pZCI6IiIsIm1heF9zZXNzaW9ucyI6MCwic2Vzc2lvbl9kdXJhdGlvbiI6MCwidXJsIjoiaHR0cHM6Ly8yMDEuMjM1LjY2LjExNSIsImF1ZCI6IjM0NyIsInNvdXJjZXMiOls3Nyw4NSwxNDQsMjEwLDg2LDg4XX0=.oEVXH4yikpmpEif8Jn2VS5RSM8g_7eS7hVZzvf2Ni8OlMmN0bDIqnOfSxlSZWp1LqJtImRipbhFuSUcM74i-7g=="
+  },
+  {
+    cdn: "edge-mix04-ird",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzMzM5Iiwic2lwIjoiMTkwLjIzMC4xODcuMTIyIiwicGF0aCI6Ii9saXZlL2M2ZWRzL0NhbmFsNy9TQV9MaXZlX2Rhc2hfZW5jXy8iLCJzZXNzaW9uX2Nkbl9pZCI6IjA1NWE4Y2YzYjQ1NWQ1MzUiLCJzZXNzaW9uX2lkIjoiIiwiY2xpZW50X2lkIjoiIiwiZGV2aWNlX2lkIjoiIiwibWF4X3Nlc3Npb25zIjowLCJzZXNzaW9uX2R1cmF0aW9uIjowLCJ1cmwiOiJodHRwczovLzIwMS4yMzUuNjYuMTE1IiwiYXVkIjoiMzMwIiwic291cmNlcyI6WzY5LDg1LDE0NCwyMTAsODYsODhdfQ==.8x2U9TZfsl2twyNNuLOHrHxh5KjHRhRgfhAeJ-pgnP3BKhH6fTfxRRqFpCaF1wwUMiPralFkcVJ-ugfvQFXUqQ=="
+  },
+  {
+    cdn: "edge6-hr",
+    token: "tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3NjAzMTM4Iiwic2lwIjoiODQuMjMzLjIzNC4yMDEiLCJwYXRoIjoiL2xpdmUvYzNlZHMvQXJ0ZWFySEQvU0FfTGl2ZV9kYXNoX2VuY18vIiwic2Vzc2lvbl9jZG5faWQiOiI3ZDcxOWRhYjBmZGNkNmRiIiwic2Vzc2lvbl9pZCI6IiIsImNsaWVudF9pZCI6IiIsImRldmljZV9pZCI6IiIsIm1heF9zZXNzaW9ucyI6MCwic2Vzc2lvbl9kdXJhdGlvbiI6MCwidXJsIjoiaHR0cHM6Ly8yMDEuMjM1LjY2LjExNSIsImF1ZCI6IjIxOSIsInNvdXJjZXMiOls4NSwxNDQsMjEwLDg2LDg4XX0=.-tkeo5kMejkrR4r1H1hSZ5b3E9nni0D5S0XddHexlTndcIyDidhm35-99ZaiN-X8L2ZrAyA1QGpDbI66dhGsPw=="
+  }
+];
+
+
+
+var randomIndex = Math.floor(Math.random() * mt.length);
+var selected = mt[randomIndex];
+
+console.log("CDN seleccionado:", selected.cdn);
+
+const mpdBase = `https://${selected.cdn}.cvattv.com.ar/${selected.token}/live/c${number}eds/${atob(getURL)}/SA_Live_dash_enc/${atob(getURL)}.mpd`;
+
+console.log("MPD URL:", mpdBase);
+
+
+            // Definir las claves
+            var keyId, key;
+
+
+if (getURL == "RVNQTjJIRA")
+{
+	keyId = "d079ffa3757e8335611fc48be6ba47ff";
+	key = "05059d1cb21b6708a55e9c26fb38e2f3";
+}
+
+else if (getURL == "U3lGeQ==")
+{
+        keyId = "9cd99cbb466c42e5b33e7a2ef7e2c7df";
+        key = "18d9faccdaf2d15807d0a3f713e8b2a4";
+}
+
+else if (getURL == "VW5pdmVyc2FsX0NpbmVtYQ==") // Universal Cinema
+{
+        keyId = "6c2ba2a391c2edc5a2990841c5c30636"; 
+        key = "892061b87f07c6d816f234a1328c3420"; 
+}
+
+else if (getURL == "VW5pdmVyc2FsX0NvbWVkeQ==") // Universal Comedy 
+{
+        keyId = "1b517ae7d7f99219f56dd4a84e15b81c"; 
+        key = "339c4e668547d83c35c32e97a0a1453e"; 
+}
+
+else if (getURL == "dW5pdmVyc2FsX0NyaW1l") // Universal Crime 
+{
+        keyId = "d8a2142b66d54b58165973e137bef4f0"; 
+        key = "f30900beab737d0f39b543e58344ba2f"; 
+}	
+
+else if (getURL == "VW5pdmVyc2FsX1ByZW1pZXJl") // Universal Premiere 
+{
+        keyId = "909eb7589305cd00e1b6827fadd74411"; 
+        key = "43a9e55701369434df4892240d9741c2"; 
+}
+
+else if (getURL == "VW5pdmVyc2FsX1JlYWxpdHk=") // Universal Reality 
+{
+        keyId = "8ebb9535d7a19a2876a1d150fe613c88"; 
+        key = "c1ad609a9831f56126f3c76ffbc4ca04"; 
+}
+		
+else if (getURL == "RXZlbnRvc19IRF9VeQ==") // Eventos 1 UY
+{
+        keyId = "48d0e34c8797c5c2a742d2630a8fb975";
+        key = "fb5d12b9d8febe836e5670abd003ddca";
+}
+
+else if (getURL == "Rm94U3BvcnRzMl9VWQ==") // ESPN 7
+{
+        keyId = "fdac9b45f19959b848f498c8efe15d12";
+        key = "c2a6e7acabc370ef792ffacc5e2610a9";
+}
+
+else if (getURL == "Rm94U3BvcnRzM19VWQ==") // ESPN 6
+{
+        keyId = "fdac9b45f19959b848f498c8efe15d12";
+        key = "c2a6e7acabc370ef792ffacc5e2610a9";
+}
+	
+else if (getURL == "RVNQTjQ=") // ESPN 5
+{
+        keyId = "cf626de3cadd9bfaf0b85c06aafd2cd0";
+        key = "bc2aa7d9e6354e4979ee62b0ec5595c5";
+}		
+
+else if (getURL == "TkJBX1RW") //NBA TV
+{
+        keyId = "1a9ded52bb6b4a95ceaf0225f6ec950d";
+        key = "96ddfcf278a5103f3a4535efcb3cada2";
+}
+
+else if (getURL == "SFRW")  // HTV
+{
+        keyId = "daecef5fe32f4ce083c6a0c692755d6a";
+        key = "d4227f24389a9ba77293214b93eb0d7d";
+}
+	
+else if (getURL == "SW52ZXN0aWdhY2lvbl9QZXJpb2Rpc3RpY2E=")  // IP Noticias
+{
+        keyId = "723d8d918d61cee1f708ec849b6498a2";
+        key = "b4b48cfccc1cddcc73bc7a7df46cb531";
+}
+	 
+else if (getURL == "UlBDX0M0")  // el trece py
+{
+        keyId = "a8093cdcb2d504bd38f16764bd21b6e5";
+        key = "bfcf3b033b5f0b5ae020751a6746326f";
+}
+	 
+else if (getURL == "Q2FuYWxfZGVfbGFzX2VzdHJlbGxhcw==")//canal Las estrellas out/v1
+{
+        keyId = "df2f4235fe7c45c5a661554bc70cda0e"; 
+        key = "39a738dbd543f5e3659c9dc265232aec"; 
+}	
+
+else if (getURL == "SVNBVA==")//ISAT
+{
+	keyId = "db764164934a48749a7a01bd015694f3";
+	key = "512f3c8869af45e6e5dd1525b6a77867";
+}
+	
+else if (getURL == "Q2FydG9vbk5ldHdvcms=") // CArton NeTwork
+{
+        keyId = "e77eb4ef8dc7ad8191dc71d04f8fc3b3";
+        key = "b4f9398a9261d11fcd6018acffab94d1";
+}
+
+else if (getURL == "Tmlja2Vsb2Rlb24=") // NICK
+{
+        keyId = "89a6be32a372255475c03d910be1eae8";
+        key = "4446ac987204570bbebb8ee5a4945903";
+}
+
+else if (getURL == "RGlzbmV5SnI=") // Disney Junior
+{
+        keyId = "bd29c4a538f28845ce33581111749428";
+        key = "46d9589f41a11c3637c07c604956deac";
+}
+	
+else if (getURL == "RGlzY292ZXJ5X0tpZHM=") // Discovery Kids
+{
+        keyId = "ffb2f0f63c23a3592d4653e938b9ca19";
+        key = "d3661ae881fc55fc7a15815cd439747b";
+}
+
+else if (getURL == "Q2luZW1heA==") // cinemax
+{
+        keyId = "fd84db183866916b15366b4852e68da8"; 
+        key = "1201b1f0ed299a46ddffabb5c8553793"; 
+}
+
+else if (getURL == "VE5UX0hEX0FyZw==") // TNT HD
+{
+        keyId = "61d9873e1f281cd0223acce773cc08b0";
+        key = "3dda0d89ece37c244ed8cb7e90153555";
+}
+
+else if (getURL == "VE5UU2VyaWVz") // TNT Series
+{
+        keyId = "613a3dc25b1d3ed4186e2a399ac7f081";
+        key = "7b5cf1cf7aeda446359bbcd23b5771b6";
+}
+
+else if (getURL == "VEJT") // TNT Novelas (TBS)
+{
+        keyId = "c62c95f2180545198eb91df4cc32e3fc"; 
+        key = "6a21b6ef5adb8689dda7c3cc1eec0c35"; 
+}
+
+else if (getURL == "U29ueUhE") // Sony Channel
+{
+        keyId = "cef493fcf7f74c3993381b1e02c86df6"; 
+        key = "ce1b16015e7963e71bcf0f84e34a9991"; 
+}
+
+else if (getURL == "VHJ1VFY=") // TruTV
+{
+        keyId = "7d0cecffe9c29734343cf9983978c1a1";
+        key = "f86b5ac05f2a2626b6c61bd4e13344d8";
+}
+
+else if (getURL == "QWR1bHRfU3dpbQ==") // AS
+{
+        keyId = "4e63e6ecde4f9cd9e68021b4c9af2d21";
+        key = "438e6d40e9952362eef1c690c5f8455a";
+}
+	
+else if (getURL == "VENN") // TCM
+{
+        keyId = "a5f44a5e30714cf3bcee7c7f15a08b4e";
+        key = "c3c141ae941ab9750339c3af45a65ce2";
+}
+
+else if (getURL == "SEJPSEQ=") // HBO 
+{
+        keyId = "b059cdbfc787a32f57fbcb6e52dbc0a0";
+        key = "50648d7806624eb8d53fb2aecc8b1af1";
+}
+
+else if (getURL == "SEJPXzI=") // HBO 2
+{
+        keyId = "91bd6f829d06498c21e212acf1c5fa07"; 
+        key = "148a358284689e40b22074c244c535da"; 
+}
+
+else if (getURL == "SEJPX1BsdXM=") // HBO Plus
+{
+        keyId = "c1c780647a98d46c3e5867cf204d129a"; 
+        key = "006d44f02be55c28f34b9106d79a82a9"; 
+}
+
+else if (getURL == "SEJPX0ZhbWlseQ==") // HBO Family
+{
+        keyId = "9768f423e5121ded23637f54245506a2";
+        key = "abd28dce83c82d26d5953b416db0e52a";
+}
+
+else if (getURL == "SEJPX0V4dHJlbWU=") // HBO Xtreme
+{
+        keyId = "b1c518c4859b1eac1ac409dd7a712155"; 
+        key = "d9ae29d636e14074da10360765ee4cb5"; 
+}
+
+else if (getURL == "SEJPX011bmRp") // HBO Mundi
+{
+        keyId = "56fc145492109590d82cf8f60c55d4f5"; 
+        key = "c713241579436e0d5fe2480b6eb7b1fd"; 
+}
+
+else if (getURL == "SEJPX1BPUA==") // HBO POP
+{
+        keyId = "782be6aa05e2e53f1f0769ac21335975"; 
+        key = "bc54efe24ebc6127dee264704cdd543b"; 
+}
+
+else if (getURL == "SEJPX1NpZ25hdHVyZQ==") // HBO Signature
+{
+        keyId = "4918d3bf399a237e8ee065eb3ebf7327"; 
+        key = "747179296ae370e9b8746a09904b5385"; 
+}
+
+else if (getURL == "QW5pbWFsUGxhbmV0") // Animal Planet
+{
+	keyId = "bd3391cf0c35692dbaca16b76169e211";
+	key = "0dd3924a07b0a4051f6db1d57e75a700";
+}
+else if (getURL == "RGlzY292ZXJ5SG9tZUhlYWx0aEhE") // Discovery hyh
+{
+	keyId = "6e2bc2b3c9464c407af6d0559bb5e1ea";
+	key = "43ec5e698b6f60a0f41d604909a25186";
+}
+
+else if (getURL == "VExD") // Discovery TLC
+{
+	keyId = "2718fd9ea3492a477bd91c51d348185d";
+	key = "979d54e467efcac7b5ea18d50f74ee08";
+}
+
+else if (getURL == "Q2FuYWxfZGVfbGFfY2l1ZGFk") // El Canal de la Ciudad
+{
+	keyId = "8700e5c6a3528f38f878a1720ab8a5d4";
+	key = "dd4d69622cd92dfe429229925c6a0a75";
+}
+
+else if (getURL == "RGlzY292ZXJ5VHVyYm8=") // Discovery TURBO
+{
+	keyId = "0f55ecc6486bcae9fd3f53271fc16ad8";
+	key = "eeb7df5969fc58b5771f2f3bc7502ad5";
+}
+	
+else if (getURL == "SUQ=") // Discovery  id
+{
+	keyId = "2a6094881a1486dc8a3efe6be9f22017";
+	key = "ddb8613a5a749a93d9bbc44559298de0";
+}
+
+else if (getURL == "Q2FuYWwxMF9VUlU=") // Canal 10 uru
+{
+	keyId = "8dd34782d754f8fcb1e8b38da9ffad0b";
+	key = "6fb97467c0f0ea13f86d41a70e029c51";
+}
+
+else if (getURL == "SGlzdG9yeUhE") // History Channel
+{
+	keyId = "b10e48eb0c9940015e28dfe7637b48fa";
+	key = "4df252f95de70923b736f3f659821cb7";
+}
+else if (getURL == "SGlzdG9yeV8y") // History Channel 2
+{
+	keyId = "6e08ea85cdbf5d3d2089d5e9a5349d8c";
+	key = "ccdb13d6d47775894452a0629c986b67";
+}
+
+else if (getURL == "TmF0R2VvSEQ=") // NATGEO
+{
+	keyId = "73735c1740464c99cca3ffb450c15811";
+	key = "b9241d083c902fa615e4f780081ae926";
+}
+
+else if (getURL == "Q2FuYWxfUnVyYWw=") // RURAL
+{
+	keyId = "72308b4673698df3c4143be5410c82d4";
+	key = "35f38c9fb04664572ee6c0a9c53a2388";
+}
+
+else if (getURL == "S1pP") // KZO
+{
+	keyId = "71c9374566b0b5517083bc923175969a";
+	key = "56292911445ae704f390669ec5d7faa7";
+}
+
+else if (getURL == "R29sZGVu") // golden
+{
+	keyId = "f6cd784e5b53208261dd81a345908400"; 
+	key = "b125fd77d7d88752dc045e57edcf9943"; 
+}
+
+else if (getURL == "RVNQTl9VWQ==") // ESPN1 UY
+{
+	keyId = "e95fe84b9f73e6655fde711d5c896056";
+	key = "267a0e514deb984803bec43cc607c4cb";
+}
+
+else if (getURL == "RVNQTjJfVVk=") // ESPN2 UY
+{
+	keyId = "3f2e12c72e1a011be0569fbd9ca486ab";
+	key = "1273deabb3c043560fe264dd2b1690f1";
+}
+
+else if (getURL == "RVNQTjNfVXktUHk=") // ESPN3 UY-PY
+{
+	keyId = "3b302c8ed3781696208bc346d9397554";
+	key = "ee35be47515d781f56b72b78c7e9c7b5";
+}
+
+else if (getURL == "VHlDX0ludGVybmFjaW9uYWw=") // TYC INT
+{
+	keyId = "58e1ebe75d944f6a98ea67b1c7c0a572";
+	key = "1c311b069dbce31ce8e62a6e7e2433eb";
+}
+
+else if (getURL == "QTNfU2VyaWVz") // a3serues
+{
+	keyId = "5e34e08ae5ae440f01a03e505dd24a57";
+	key = "ed30cc7f5040a75d73f619320249272b";
+}
+
+else if (getURL == "VVNBX05ldHdvcms=") // USA NETWORK
+{
+	keyId = "c754b522b3b87dc2ba2da3e35154ec14";
+	key = "141a51e9e83861ae99b4b217431710b3";
+}
+
+else if (getURL == "RHNwb3J0c19VWQ==") //DSports uy
+{
+	keyId = "9768d634efd3139386b907405e0a70cc";
+	key = "f02c61e5952a3079f629e2f705b02cc6";
+}
+
+else if (getURL == "RHNwb3J0czJfVVk=") //2
+{
+	keyId = "df41365cbe65033f4e57f4b7bafafbf3";
+	key = "62c11f75b6836e1defe480d8a9775320";
+}
+
+else if (getURL == "RHNwb3J0c19QbHVzX1VZ") //+
+{
+	keyId = "fc51b58e664b610663329079722d98b3";
+	key = "3a444d28d15313665b305bb99c0e4c82";
+}
+
+else if (getURL == "RFNwb3J0c18x") //DSports
+{
+	keyId = "86d19904429f78baf98cf1fd481c430e";
+	key = "5229197732a9a3e109264b272bd782f2";
+}
+
+else if (getURL == "RFNwb3J0c18y") //dsports2
+{
+	keyId = "33848c262a3cc8c0eb8b34cdb9691f04";
+	key = "fd8e52ad745cec9e62263928a10f3abd";
+}
+
+else if (getURL == "VGVsZW11bmRvX0hE")
+{
+	keyId = "8f1780497a311eb5e38ea03085888c47";
+	key = "0dbdebc8d5336c970ac8c904e9bcd034";
+}
+
+else if (getURL == "VlRWX1BsdXNfSEQ")
+{
+        keyId = "da8a49a594160cc0059f07b9f71cd39a";
+        key = "37ca91dd799b351a02445151c7f61070";
+}
+else if (getURL == "VHlDX0ludGVybmFjaW9uYWw")
+{
+        keyId = "58e1ebe75d944f6a98ea67b1c7c0a572";
+        key = "1c311b069dbce31ce8e62a6e7e2433eb";
+}
+else if (getURL == "QnJhdm9UVg==")
+{
+        keyId = "d67ea3430c0dd019e820535765268109";
+        key = "7d7bf2d1b5f4c7c97138a1b9b98e0675";
+}
+else if (getURL == "RHJlYW13b3Jrcw==")
+{
+        keyId = "7f30c43e47544412221fd64201d92f4b";
+        key = "f83d09d75a0946b1d71aa48c201b4d8b";
+}
+else if (getURL == "Qm9vbWVyYW5n")
+{
+	keyId = "5792e613fceb699c79cbc0e75fe4cd37";
+	key = "a672793730476ed23e5c1bce2ff570c6";
+}
+else if (getURL == "Rmxvd19NdXNpY18z")
+{
+        keyId = "e078b15ed770ec71f803c0ecc43de033";
+        key = "7010bccda544f74d1b425c4cebd082d4";
+}
+else if (getURL == "VGV2ZV9DaXVkYWQ=")
+{
+        keyId = "9b536cd1716647ee94c45fa4836d29d6";
+        key = "d691c88a95440666742d1d8183182347";
+}
+else if (getURL == "Q2FuYWw0X1VSVQ==")
+{
+        keyId = "dabefaac89742589778fcfab78f08354";
+        key = "896dd914683b01c8044ffd34d7b6416b";
+}
+else if (getURL == "Rk9YSEQ=")
+{
+        keyId = "fc14190acc872e204f3973c75b6439f2";
+        key = "34cf13899db248a7aa2c1deb288d75ef";
+}
+else if (getURL == "Q2FuYWwxMlVSVQ==")
+{
+        keyId = "dfde9d35d7438bfdf61da5dfac0557c1";
+        key = "acb13370c03a7254e2bb9cc9d2125017";
+}
+else if (getURL == "Q00=")
+{
+        keyId = "682f36b5736f4560951ca14b80d29524";
+        key = "3accb729067a39b3b8143f1b447b9d25";
+}
+else if (getURL == "UEFLQV9QQUtB")
+{
+        keyId = "334001b2f2644df9bdf35e92d2b89f8f";
+        key = "475ec87d86ed0636dbb6d6d9d4a43bb7";
+}
+else if (getURL == "Q29tZWR5Q2VudHJhbA")
+{
+        keyId = "797eb97d11b7ee31e7da456248464879";
+        key = "93a54e23d6fb5e7d05420a279923988c";
+}
+else if (getURL == "RV9FbnRlcnRhaW5tZW50X1RlbGV2aXNpb24=")
+{
+        keyId = "194d96e9bd9009b1eacc529e3260560a";
+        key = "c37a50d6848ce6d3dcce0c15d227b9e0";
+}
+else if (getURL == "R291cm1ldA==")
+{
+        keyId = "8bde4fca7757c6c9f15a7bada68df2ba";
+        key = "89ba78584f7612f0fccc62d26043433e";
+}
+else if (getURL == "Rm9vZF9OZXR3b3Jr")
+{
+        keyId = "94d3ef068988afbe74787867f3f505c5";
+        key = "6264b63a33548f46327ce824127841ba";
+}
+else if (getURL == "U1VSX1RWX0M0")
+{
+        keyId = "c047764a90e9a5b0213aec8fed8a24aa";
+        key = "07e62001064fbe64796b4ed3836761f4";
+}
+else if (getURL == "RXVyb25ld3M=")
+{
+        keyId = "d86b0f56d32f45adb0a6b4e488c8f0c2";
+        key = "e4f180b0e61be3e80ab602df5e56ff3f";
+}
+else if (getURL == "U05UX0M0")
+{
+        keyId = "9f61dcce871cc41aeb206d05028fc30a";
+        key = "9f6248194a3bf5e35b96b194e8624693";
+}
+else if (getURL == "Tk9USUNJQVNfUFlfQzQ=")
+{
+        keyId = "8f66fe15735b2b1b3d5eb3646caa405e";
+        key = "404b93fd7b499b1061c9a714e1cdb2d0";
+}
+else if (getURL == "Tk9USUNJQVNfUFlfQzQ=")
+{
+        keyId = "8f66fe15735b2b1b3d5eb3646caa405e";
+        key = "404b93fd7b499b1061c9a714e1cdb2d0";
+}
+else if (getURL == "UEFSQVZJU0lPTl9DNA==")
+{
+        keyId = "bd8e8c9b32ef027e8ff4ff0cfce855a4";
+        key = "2918e9893b570c3fa1f215b52a12cc91";
+}
+else if (getURL == "TEFfVEVMRV9DNA==")
+{
+        keyId = "7c6a481adf6a080ec09637d3f25989cf";
+        key = "036e343d636b821ab81838de387b62cb";
+}
+else if (getURL == "UEFSQVZJU0lPTl9DNA==")
+{
+        keyId = "b02c568163c14cfda4ddb958a0aab742";
+        key = "edef8ba979d64acea3c827dcd51d21ed";
+}
+else if (getURL == "RXVyb3BhX0V1cm9wYQ")
+{
+        keyId = "02ba4e4b769e4c148250ec3f2f206e46";
+        key = "659530e217d14c24826899bdefac48e9";
+}
+else if (getURL == "QzlOX0M0")
+{
+        keyId = "646700eeb14cadfa0543a20cf413d37e";
+        key = "4fc037c462023764624d8446442cbbca";
+}
+else if (getURL == "VW5pdmVyc2FsX0NoYW5uZWxfSEQ=")
+{
+        keyId = "6cf9a13d6fd65a0f2e1cee3969aab9f5";
+        key = "ea61c3c1adee71b5c2e9744e41d4b75f";
+}
+else if (getURL == "UGFyYW1vdW50")
+{
+        keyId = "b85b710ecff3e38f31fc8e249b1c1cef";
+        key = "a1544c193dde6f8858c9358ee69a60a7";
+}
+else if (getURL == "UGFyYWd1YXlfVFY=")
+{
+	keyId = "68a5bd6c58e6c05bacfd18d3feec31f2";
+	key = "ae23f8357512df2dfabcb8104b078182";
+}
+else if (getURL == "RmlsbV9BcnRz")
+{
+	keyId = "44ced0f8d39827356490dfdb264d9a0b";
+	key = "af022335fabcd3e2df916b2b53ae3685";
+}
+else if (getURL == "Q2FuYWxfMTJfQ0JB")
+{
+	keyId = "90422640d3e846159fa450f83870ed4a";
+	key = "abb3cd94aece1a462df25a8f21085cca";
+}
+else if (getURL == "RWxfR2FyYWdl")
+{
+	keyId = "03d1dfb8df034d8b81e57753df00a36d";
+	key = "08d83660db4a73bb1d61d60b09df5f4d";
+}
+else if (getURL == "VGVsZW1heA")
+{
+        keyId = "bddc55bb3a2d3423281dc109107d851d";
+        key = "9078a3e48389afcf63a457c0565e5263";
+}
+else if (getURL == "TmV0X1RW")
+{
+        keyId = "42803fd8c2cff83bfca0e64931c42d2b";
+        key = "728caae294e864b66aabe753c72df05e";
+}
+else if (getURL == "Q2FuYWxfOF9UdWN1bWFu")
+{
+	keyId = "7760caa058b51b7cce151c0539fa4a8f";
+	key = "edd086c1011ed2c54cbe869d0e8d9289";
+}
+else if (getURL == "TWFnYXppbmU=")
+{
+	keyId = "36bc52ea68831dbbec6a9529bc81a9e8";
+	key = "39858817235ad0c15640dbde56f87d78";
+}
+else if (getURL == "RW5jdWVudHJv")
+{
+	keyId = "13e166b20d99713a42e42bfe91c7330b";
+	key = "413a0665d266bcc76a706ccfce2a2410";
+}
+else if (getURL == "VGVsZWZlX05ldXF1ZW4=")
+{
+        keyId = "55828b728b8affe6d1d57d050025645d";
+        key = "8ac11ed6d0ccaeac3f8218419f65bb94";
+}
+else if (getURL == "VGVsZWZlX1NhbHRh")
+{
+        keyId = "6c7a5de392f874308e4dd8f2837f1115";
+        key = "9ccf9ec6922c403d67d0df7952547581";
+}
+else if (getURL == "TGFfTmFjaW9u")
+{
+        keyId = "3561945a15a88603aee20ea15c605d6c";
+        key = "7a1676bb6cc6cbb328f41626d8084594";
+}
+else if (getURL == "Q3JvbmljYVRW")
+{
+        keyId = "33ded37fefaa6c3d6878e0d555dfaffd";
+        key = "9e024c10af20f240a1ea35b94d147f28";
+}
+else if (getURL == "Q2FuYWw5")
+{
+        keyId = "3ddf62bf44e68f06a6adb810199df713";
+        key = "2ace15b4ffbe70940fdf04cf97e114e7";
+}
+else if (getURL == "QzVO")
+{
+        keyId = "ef98ad3a4a5b9f6edae885e8bf450d3c";
+        key = "861873c6c69eb66df0afc3034a02a796";
+}
+else if (getURL == "QW1lcmljYVRW")
+{
+        keyId = "3d7afc43dab940d699b61466b245369f"; 
+        key = "712b5165ff990156e6c9e580b0b4df59";
+}
+else if (getURL == "QXJ0ZWFySEQ")
+{
+        keyId = "4aa8ec10f92b212c0cbaaa8e0591b468";
+        key = "17985aeaac30e62e6dad45f4df84cc2c";
+}
+else if (getURL == "VGVsZWZlSEQ=")
+{
+        keyId = "69d08ad795092fc59dbdfb194424dd92";
+        key = "a73948b44e9292eede50c0c654301860";
+}
+else if (getURL == "QW1lcmljYTI0")
+{
+        keyId = "71133ea8e1941323a21acb5090c5c469";
+        key = "f46178e47581d410008a505eeed759fe";
+}
+else if (getURL == "RGlzbmV5Q2hhbm5lbEhE")
+{
+        keyId = "138981ed5f75527232593af4c92c9007";
+        key = "0f05c78bd7e8bc3e9e0f708c1424f34b";
+}
+else if (getURL == "TWV0cm8")
+{
+        keyId = "30040b6c7b723aee251c0dc3c4f4d84c";
+        key = "c8d60a61d2d9d2acd4040a21da4d2203";
+}
+else if (getURL == "R0VOX1RW")
+{
+        keyId = "07437c8de4e0da2fbfae8137647fbed5";
+        key = "2993a1e2086fada083a8a2edd0ecc56b";
+}
+else if (getURL == "QkJDX1dvcmxkX05ld3M")
+{
+        keyId = "019f72f2091d4cbea59ff8c85b117f86";
+        key = "a4eac51195506752f9f63ad24def9c37";
+}
+else if (getURL == "VG9kb05vdGljaWFz")
+{
+        keyId = "775d4113d76beac8231e92ed732e27d6";
+        key = "0854a56be655bfa9055ef0e4980f4674";
+}
+else if (getURL == "QXJnZW50aW5pc2ltYQ")
+{
+        keyId = "7e9c0f045a0940b971d1067eecf629b7";
+        key = "923f466a008d077b21ac13ede21600a5";
+}
+else if (getURL == "Q2FuYWxfNV9Sb3Nhcmlv")
+{
+        keyId = "c61b5ac8e1664bf5b544e92ea2597e1c";
+        key = "938437ac25f0a18e04efc1a083489edc";
+}
+else if (getURL == "Q2FuYWxfOF9DQkE")
+{
+        keyId = "103ce214b4d04c8eb4dd43670e956dad";
+        key = "20e030576b8dc4df0d1c68e16af3bc0f";
+}
+else if (getURL == "RGlwdXRhZG9zX1RW")
+{
+        keyId = "83404a1a63bad8a1d21aabf89f6436cc";
+        key = "b4ce534c34911e703ffc780653bb2a78";
+}
+else if (getURL == "MjZfVFZfSEQ")
+{
+        keyId = "52e55c3298f2e07cbfe59eb48ffda940";
+        key = "0fb5916a14188e5eed56afb110e82af7";
+}
+
+else if (getURL == "RVNQTjJfQXJn")
+{
+	keyId = "e6eab53cf8ea962b999c59c298596a65";
+	key = "10c103ae76f99620d66fa75f2c03302a";
+}
+else if (getURL == "RVNQTjM")
+{
+	keyId = "deeed0f44c6b45e064f4d5064486e821";
+	key = "bf89ceeb93564ddc603ba6afd8c9266a";
+}
+else if (getURL == "Rm94U3BvcnRz")
+{
+        keyId = "37730b00a5f92084c47a8129e84559f3";
+        key = "a2e20a45a057ff4e7c0bc2ad49e6f3e5";
+}
+else if (getURL == "Rm94U3BvcnRzMkhE")
+{
+	keyId = "1b0ab680ef94a1842185fa78a830cbd7";
+	key = "23129ab5572aeda7607c920655c0dbea";
+}
+else if (getURL == "Rm94U3BvcnRzM0hE")
+{
+	keyId = "4629bd0ae30c0e72af111fb948fada1c";
+	key = "7864154c679e769e7f164ba083c8fad3";
+}
+else if (getURL == "VHlDU3BvcnQ")
+{
+        keyId = "0b1e6825350fa1bc0032f8f36287e006";
+        key = "11fc540a4539d18f91cd403a5ed42284";
+}
+else if (getURL == "VE5UX0hEX0FyZw")
+{
+        keyId = "faad1722a575f4d9ec7b774db63c879c";
+        key = "cf0184830344ba36ad2ffef9dd2dd9d0";
+}
+else if (getURL == "VE5UX1Nwb3J0c19IRA")
+{
+        keyId = "9fb56301bc7687baf0b1a61def9a007a";
+        key = "947d2294ba67256827e8e97f267e71e0";
+}
+else if (getURL == "Rm94X1Nwb3J0c19QcmVtaXVuX0hE")
+{
+        keyId = "c502892e037a9f34827147b2b24e42cf";
+        key = "2531bd34bec6c0e8fa4e07aedb261ade";
+}
+else if (getURL == "Q2FuYWw3")
+{
+        keyId = "589f5b6f4afec0b3362cd6be2ab1eb36";
+        key = "6d685f3151730ca6a4be7765a46d30a5";
+}
+else if (getURL == "RGVwb3JUVkhE")
+{
+        keyId = "e721cdf9043ee562296005056a2757de";
+        key = "70259c9d827905e8088cdedceb56ae87";
+}
+else if (getURL == "RVNQTkhE")
+{
+	keyId = "d02981e6faeacef49c90fdb053ab641d";
+	key = "645e13624e933841b1ea35cda1b55bd1";
+}
+else if (getURL == "VlRWX0hE")
+{
+	keyId = "b96960aa715a4e51b7e952e81c99ac8e";
+	key = "5bbffc680764dbd63d90b774b3aa0c0a";
+}
+else if (getURL == "QTNfQ2luZQ==")
+{
+	keyId = "5fd23d78b94f5dd7a5020547bf1673d3";
+	key = "29e4d16d200d4aca5437d144b8538e92";
+}
+else if (getURL == "VGhlYXRlcl9IRA==")
+{
+	keyId = "e76e0dd95f2187770a6fa9f72d7600f5";
+	key = "bcab30dad55228fcd0a89a534b7b4f04";
+}
+else if (getURL == "R2xpdHo=")
+{
+	keyId = "f812ef81d6ce425a8db4012a1ef8b0c1";
+	key = "5c2b9791b1074727eb349588e32bdc0a";
+}
+else if (getURL == "UXVpZXJvX0hE")
+{
+	keyId = "a354b0c82a3a720c4a6f52ed5a1190f4";
+	key = "45a76dcc84f058cfabc8b958d7303b28";
+}
+else if (getURL == "RGlzY292ZXJ5X1dvcmxkX0hE")
+{
+	keyId = "31e4b8ab99b5a7bd7812834701825dd9";
+	key = "fe9e6e8c22b0d33baaae895b9d0317aa";
+}
+else if (getURL == "RXVyb2NoYW5uZWw=")
+{
+	keyId = "95e7d20fc07b39fe9560be1a6be83ce1";
+	key = "40ef00abd884db6166b105da88862849";
+}
+else if (getURL == "RGlzY292ZXJ5X1NjaWVuY2U=")
+{
+	keyId = "c9fcd9709b38058ca2c90b83e81bc039";
+	key = "fb736e65c2a7248987e58a2a7e6d49a6";
+}
+else if (getURL == "SU5DQUFfVHY=")
+{
+	keyId = "7a11a38b78f2a44380bf3954b169066e";
+	key = "4e84e73a2ddfca8c8f473023033e0649";
+}
+else if (getURL == "QUVIRA==")
+{
+	keyId = "46d4dda63edf221dae86a32c6e1c8fdb";
+	key = "40d66cb806ec1fa0f5649d800a43ec44";
+}
+else if (getURL == "VFY1X01vbmRl")
+{
+	keyId = "62034ff5988b4787b17cdf6f751a3142";
+	key = "b3938f0af28b4c0c082b0d4210e389a0";
+}
+else if (getURL == "SG9sYV9UVg==")
+{
+	keyId = "5d759477f0ad1bdef2c6de09e7c275fd";
+	key = "82cc6eea185eecc934df95adfbbf9dbc";
+}
+else if (getURL == "TVRWX0hpdHM=")
+{
+	keyId = "61008dfc867544cd872de99b1f2b82cf";
+	key = "716449756316b91c54803aaa22a2fbf0";
+}
+else if (getURL == "VEVMRUZVVFVST19DNA==")
+{
+	keyId = "5d2731cf8a59b73438ef59d88cd882bf";
+	key = "3f412fa6368b7db4903588de695377e1";
+}
+else if (getURL == "TVRWX0hE")
+{
+	keyId = "0c9eb3ead38a122ac460ad96a8ebfd2e";
+	key = "66bfbfa4449eb8bc1bcf7577d5bffaad";
+}
+else if (getURL == "Tmlja19Kcg==")
+{
+	keyId = "e824b2277a86fd6adfc40aa948e5064a";
+	key = "28da2dbbe8e1a1463bbb23895b922083";
+}
+else if (getURL == "QVhOSEQ=")
+{
+	keyId = "95b9c884a97447ecab423d054cc499aa";
+	key = "f57499f1432bb70e9cb9a0ebfbef2da4";
+}
+else if (getURL == "TVRWMDA=")
+{
+	keyId = "1f0c09ed9e5841cf867ba6eb3cdfd61d";
+	key = "802c89c6bae6a245aaafcf40c1986fc1";
+}
+else if (getURL == "VFZfRXNwYW5h")
+{
+	keyId = "53e0a3741e2e4ff5843f165b53309088";
+	key = "45095caabd9a359cd7ea3910d865d643";
+}
+else if (getURL == "V09CSQ==")
+{
+	keyId = "f2e44a719947ebfe37de527a9d6df71e";
+	key = "029bddeb08909dd66a80276fc338d692";
+}
+else if (getURL == "Vm9sdmVy")
+{
+	keyId = "277df1cbe2bc86d555780d59eb7f2740";
+	key = "306cb0274acd57bf70c7eafc643ebb4d";
+}
+else if (getURL == "VGVsZXN1cg==")
+{
+	keyId = "5235d8ee29f14ce6b26ea5d828aee77a";
+	key = "6bf6bd339e3098babc2ab0b984cd2376";
+}
+else if (getURL == "TGlmZXRpbWU=")
+{
+	keyId = "c0e2d5650551523ee94db5dc1a8a13d4";
+	key = "d555f25b35d8f32cf9efab28c24ca1ba";
+}
+else if (getURL == "U3BhY2U=")
+{
+	keyId = "32684b675439d127a5ab1e07b2a57242";
+	key = "e169f625df475d6d1c014cca1a52a251";
+}
+else if (getURL == "QW50ZW5hXzM=")
+{
+	keyId = "1e1ad422a6714482b66fa702c16e50c6";
+	key = "4fdf28a0ab91356ca55a75f4e9bf8c92";
+}
+else if (getURL == "UGxheWJveQ")
+{
+	keyId = "8577d81eaf33436d9f1e482360685a7c";
+	key = "f608a0ac703cfaaf9442574d9a2b87fb";
+}
+else if (getURL == "Rm94X05ld3M=")
+{
+	keyId = "3fe3f31a5e7b48a1b548e9364757ce66";
+	key = "32993fc281207fe915f6f1e990957868";
+}
+else if (getURL == "VHZfQ2hpbGU=")
+{
+	keyId = "c5d0d76e24844235988f9265619e5fec";
+	key = "446b71a6deb806c6f129e25de999d07c";
+}
+else if (getURL == "RGlzY292ZXJ5SEQ=")
+{
+	keyId = "f55aec775d92cea41ea0f80b8615495a";
+	key = "8927f326931c6a5af38d0cd7cd744338";
+}
+else if (getURL == "RlhIRA==")
+{
+	keyId = "9701932cab0e4aa3b8078176d5d54dd0";
+	key = "76819026588b16fd7083436b2b94485e";
+}
+else if (getURL == "Rmxvd19NdXNpY19YUA==")
+{
+        keyId = "b2aae44a74144be8b2118e20d1412bab";
+        key = "8a7ae996d12d8d5d5637d1044f8e08b7";
+}
+else if (getURL == "Rmxvd19NdXNpY18x")
+{
+        keyId = "f34cd7709f093d23d4db009107d96862";
+        key = "d8a829138d970b45e867c9733a31b2f0";
+}
+else if (getURL == "Rmxvd19NdXNpY18y")
+{
+        keyId = "596b599580b39ae2f3c413f7eae36902";
+        key = "2d7e3d5d31f68690fd877a111f84e8e3";
+}
+else if (getURL == "Rmxvd19NdXNpY18z")
+{
+        keyId = "e078b15ed770ec71f803c0ecc43de033";
+        key = "7010bccda544f74d1b425c4cebd082d4";
+}
+else if (getURL == "QU1DX1Nlcmllcw==") //AMC SERIES (EX MAS Chic)
+{
+	keyId = "10d3d4f33a6bad277accc2688c46b406";
+	key = "588fd56bcab1fcdb4f33b5c2f7018d29";
+}
+else if (getURL == "U3R1ZGlvX1VuaXZlcnNhbA==")
+{
+	keyId = "dbe5d9ce01740076fdc95cbc0253b9ee";
+	key = "d8a8ef434bffae80e45e203f6f7f4988";
+}
+else if (getURL == "V2FybmVySEQ=")
+{
+	keyId = "07cef02a41651642cc35946c1b0fbc49";
+	key = "be57342c7cf6e70aa851c0d1074d11c0";
+}
+else if (getURL == "U3VuX0NoYW5uZWw=")
+{
+	keyId = "997776e5454ed2c20d1cf82cf11e79b4";
+	key = "403559af86e7b8b578f19205f9cdc6f0";
+}
+else if (getURL == "Q2luZWNhbmFsSEQ=")
+{
+	keyId = "98b31a0a125d81ef4c9caf1683f55444";
+	key = "7ec3df0771fe86c9f405765ce9fb5204";
+}
+else if (getURL == "QU1D")
+{
+	keyId = "30ffe7a2776537e8cec7020d783536f9";
+	key = "7b4f323576ac85d8938f5bebc245131c";
+}
+
+else if (getURL == "UkFJ")
+{
+	keyId = "d214547d7d9a4011a39a899ce6e70071";
+	key = "16c2ed0617cf1e123f3af6ea8875a82d";
+}
+else if (getURL == "VmVudXM=")
+{
+	keyId = "34237d2ae6684ee7a011f5b9c7c43e6d";
+	key = "05d973d987915120e567880f50a422af";
+}
+else if (getURL == "U2V4dHJlbWU")
+{
+	keyId = "33778b419e73dfa8cdc3195ff1bfc2c8";
+	key = "1123d28a4b95862fadc1828957e48e93";
+}
+else if (getURL == "RXZlbnRvczFIRA") // Eventos 1
+{
+        keyId = "fdb996352a45b339b86f3eb336af36c6";
+        key = "21b8543c13b2b87e0e097602a71f3f91";
+}
+
+else if (getURL == "RXZlbnRvc18yX0hE") // Eventos 2
+{
+        keyId = "02c5f46dec4c3feadde6f5b0b0c6e9b6";
+        key = "89186f8c250f8291b4211ac1b2bdc103";
+}
+	
+     
+
+            // Convertir keyId y key a una cadena JSON
+               if (keyId && key) {
+                var keyString = `"${keyId}":"${key}"`;
+                // Codificar en base64
+                var base64Key = btoa(keyString);
+
+            }  else {
+                alert('KeyId o Key no definidos.');
+            }
+
+                    (async () => {
+       const vp = await VideoPlayer.init();
+
+if (vp.isInstalled()) {
+
+    const playerBase = vp.getDirectPlayer();
+
+    const extensionUrl =
+        `${playerBase}#${mpdBase}?ck=${encodeURIComponent(base64Key)}&headers=eyJvcmlnaW4iOiJodHRwczovL3BvcnRhbC5hcHAuZmxvdy5jb20uYXIiLCJyZWZlcmVyIjoiaHR0cHM6Ly9wb3J0YWwuYXBwLmZsb3cuY29tLmFyLyJ9`;
+
+    const playerDiv = document.getElementById("player");
+
+    playerDiv.classList.remove("hidden");
+    playerDiv.innerHTML =
+        `<iframe id="iframe"
+                 allow="encrypted-media"
+                 allowfullscreen
+                 src="${extensionUrl}">
+         </iframe>`;
+
+} else {
+
+    document.getElementById("alerta-extension")
+ .classList.remove("hidden");
+}
+    })(); 
+
+       }
+
+    </script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4b090ecd33104ceead4e1b03444eea87","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
+
+

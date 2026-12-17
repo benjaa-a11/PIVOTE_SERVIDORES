@@ -1,0 +1,13 @@
+{
+  "name": "bestleague-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "API proxy ligera que extrae y organiza los dominios de bestleague.day/tok.html",
+  "scripts": {
+    "test": "node test.mjs",
+    "start": "node serve.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  }
+}
