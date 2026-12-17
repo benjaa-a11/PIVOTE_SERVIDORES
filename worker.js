@@ -19,12 +19,27 @@ const CACHE_URL = 'https://bestleague-proxy.internal/__source';
 /* Utilidades                                                          */
 /* ------------------------------------------------------------------ */
 
-function send(data, status = 200, headers = {}, pretty = false) {
+/** Headers CORS válidos para cualquier origen (incluye credenciales y preflight). */
+function corsHeaders(request) {
+  const origin = request && request.headers ? request.headers.get('Origin') : null;
+  const explicit = Boolean(origin && origin !== 'null');
+  const headers = {
+    'Access-Control-Allow-Origin': explicit ? origin : '*',
+    'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Requested-With',
+    'Access-Control-Max-Age': '86400',
+    'Access-Control-Expose-Headers': 'X-Proxy-Cache, X-Source-Fetched-At',
+    'Cross-Origin-Resource-Policy': 'cross-origin',
+    Vary: 'Origin, Access-Control-Request-Method, Access-Control-Request-Headers',
+  };
+  if (explicit) headers['Access-Control-Allow-Credentials'] = 'true';
+  return headers;
+}
+
+function send(data, status = 200, headers = {}, pretty = false, request = null) {
   const base = {
     'Content-Type': 'application/json; charset=utf-8',
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'GET, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
+    ...corsHeaders(request),
     'Cache-Control': 'public, max-age=300',
   };
   return new Response(pretty ? JSON.stringify(data, null, 2) : JSON.stringify(data), {
@@ -33,8 +48,14 @@ function send(data, status = 200, headers = {}, pretty = false) {
   });
 }
 
-function fail(message, status = 502, pretty = false) {
-  return send({ ok: false, error: String(message) }, status, { 'Cache-Control': 'no-store' }, pretty);
+function fail(message, status = 502, pretty = false, request = null) {
+  return send(
+    { ok: false, error: String(message) },
+    status,
+    { 'Cache-Control': 'no-store' },
+    pretty,
+    request,
+  );
 }
 
 function unescapeJs(value) {
@@ -430,21 +451,43 @@ export default {
     const pretty = ['1', 'true', 'yes'].includes((url.searchParams.get('pretty') || '').toLowerCase());
     const path = url.pathname.replace(/\/+$/, '') || '/';
     const origin = url.origin;
+    const method = request.method || 'GET';
 
-    if (request.method === 'OPTIONS') {
+    // Respuestas sin cuerpo para HEAD, con los mismos headers que GET.
+    const strip = (response) =>
+      method === 'HEAD' ? new Response(null, { status: response.status, headers: response.headers }) : response;
+    const reply = (data, status = 200, extra = {}) =>
+      strip(send(data, status, extra, pretty, request));
+    const bad = (message, status) =>
+      strip(fail(message, status, pretty, request));
+
+    // Preflight CORS: refleja exactamente los headers/método que pide el navegador.
+    if (method === 'OPTIONS') {
+      const requestedHeaders = (request.headers.get('Access-Control-Request-Headers') || '')
+        .split(',').map((h) => h.trim()).filter(Boolean);
+      const allowHeaders = [...new Set([
+        'Content-Type', 'Authorization', 'X-Requested-With', ...requestedHeaders,
+      ])].join(', ');
+      const requestedMethod = (request.headers.get('Access-Control-Request-Method') || 'GET').toUpperCase();
+      const allowMethods = ['GET', 'HEAD', 'OPTIONS'].includes(requestedMethod)
+        ? [...new Set(['GET', 'HEAD', 'OPTIONS', requestedMethod])].join(', ')
+        : 'GET, HEAD, OPTIONS';
+
       return new Response(null, {
         status: 204,
         headers: {
-          'Access-Control-Allow-Origin': '*',
-          'Access-Control-Allow-Methods': 'GET, OPTIONS',
-          'Access-Control-Allow-Headers': 'Content-Type',
+          ...corsHeaders(request),
+          'Access-Control-Allow-Methods': allowMethods,
+          'Access-Control-Allow-Headers': allowHeaders,
+          'Access-Control-Max-Age': '86400',
         },
       });
     }
-    if (request.method !== 'GET') return fail('Método no permitido', 405, pretty);
+
+    if (method !== 'GET' && method !== 'HEAD') return bad('Método no permitido', 405);
 
     if (path === '/api/health') {
-      return send({ ok: true, service: 'bestleague-proxy', time: new Date().toISOString() }, 200, {}, pretty);
+      return reply({ ok: true, service: 'bestleague-proxy', time: new Date().toISOString() });
     }
 
     try {
@@ -460,41 +503,41 @@ export default {
         case '/':
         case '/api':
         case '/api/all':
-          return send({ ...data, numberMap: undefined }, 200, extraHeaders, pretty);
+          return reply({ ...data, numberMap: undefined }, 200, extraHeaders);
 
         case '/api/domains':
-          return send({
+          return reply({
             ok: true,
             count: data.domains.length,
             domains: data.domains.map(({ token, ...rest }) => rest),
-          }, 200, extraHeaders, pretty);
+          }, 200, extraHeaders);
 
         case '/api/tokens':
-          return send({
+          return reply({
             ok: true,
             variable: 'var mt',
             count: data.tokens.length,
             mt: data.tokens,
-          }, 200, extraHeaders, pretty);
+          }, 200, extraHeaders);
 
         case '/api/backends':
-          return send({ ok: true, count: data.backends.length, backends: data.backends }, 200, extraHeaders, pretty);
+          return reply({ ok: true, count: data.backends.length, backends: data.backends }, 200, extraHeaders);
 
         case '/api/channels':
-          return send({ ok: true, count: data.channels.length, channels: data.channels }, 200, extraHeaders, pretty);
+          return reply({ ok: true, count: data.channels.length, channels: data.channels }, 200, extraHeaders);
 
         case '/api/keys':
-          return send({ ok: true, count: data.drmKeys.length, drmKeys: data.drmKeys }, 200, extraHeaders, pretty);
+          return reply({ ok: true, count: data.drmKeys.length, drmKeys: data.drmKeys }, 200, extraHeaders);
 
         case '/api/mpd': {
           const rawGet = url.searchParams.get('get') || '';
           const byName = url.searchParams.get('channel') || '';
           const get = rawGet || (byName ? utf8ToBase64(byName) : '');
-          if (!get) return fail('Falta ?get=<base64> o ?channel=<canal>', 400, pretty);
+          if (!get) return bad('Falta ?get=<base64> o ?channel=<canal>', 400);
 
           let channel;
           try { channel = base64ToUtf8(get); }
-          catch { return fail('El parámetro "get" no es base64 válido', 400, pretty); }
+          catch { return bad('El parámetro "get" no es base64 válido', 400); }
 
           const exact = data.domains.filter((d) => d.channel === channel || d.get === get);
           const number = data.numberMap[get] ?? exact[0]?.number ?? 3;
@@ -509,7 +552,7 @@ export default {
           const mpdFor = (d) =>
             `https://${d.cdn}.${BASE_DOMAIN}/${d.token}/live/c${number}eds/${get}/SA_Live_dash_enc/${get}.mpd`;
 
-          return send({
+          return reply({
             ok: true,
             channel,
             get,
@@ -518,14 +561,14 @@ export default {
             selected: { cdn: chosen.cdn, domain: chosen.domain },
             mpd: mpdFor(chosen),
             alternatives: candidates.map((d) => ({ cdn: d.cdn, domain: d.domain, mpd: mpdFor(d) })),
-          }, 200, extraHeaders, pretty);
+          }, 200, extraHeaders);
         }
 
         default:
-          return fail('Ruta no encontrada. Prueba /api o /api/domains', 404, pretty);
+          return bad('Ruta no encontrada. Prueba /api o /api/domains', 404);
       }
     } catch (error) {
-      return fail(error && error.message ? error.message : String(error), 502, pretty);
+      return bad(error && error.message ? error.message : String(error), 502);
     }
   },
 };

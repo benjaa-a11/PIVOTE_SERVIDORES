@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
-import {
+import worker, {
   buildData,
   findArraySource,
   extractTokens,
@@ -101,5 +101,52 @@ const withUtf8 = buildData({
 assert.equal(withUtf8.domains[0].channel, 'Cineón_Latino');
 assert.equal(withUtf8.domains[0].get, Buffer.from('Cineón_Latino').toString('base64'));
 ok('canales UTF-8 (tildes) codificados y decodificados correctamente');
+
+console.log('Probando CORS y accesibilidad desde cualquier origen...');
+
+const external = 'https://otro-sitio.example';
+const requestTo = (path, init = {}) => new Request(`https://api.midominio.com${path}`, init);
+
+const preflight = await worker.fetch(requestTo('/api', {
+  method: 'OPTIONS',
+  headers: {
+    Origin: external,
+    'Access-Control-Request-Method': 'GET',
+    'Access-Control-Request-Headers': 'content-type, x-custom',
+  },
+}), {}, {});
+assert.equal(preflight.status, 204);
+assert.equal(preflight.headers.get('Access-Control-Allow-Origin'), external);
+assert.equal(preflight.headers.get('Access-Control-Allow-Credentials'), 'true');
+assert.match(preflight.headers.get('Access-Control-Allow-Headers'), /x-custom/i);
+assert.match(preflight.headers.get('Access-Control-Allow-Methods'), /GET/);
+assert.equal(preflight.headers.get('Access-Control-Max-Age'), '86400');
+ok('preflight OPTIONS refleja origen, método y headers pedidos');
+
+const crossGet = await worker.fetch(requestTo('/api/health', { headers: { Origin: external } }), {}, {});
+assert.equal(crossGet.headers.get('Access-Control-Allow-Origin'), external);
+assert.equal(crossGet.headers.get('Access-Control-Allow-Credentials'), 'true');
+assert.equal(crossGet.headers.get('Cross-Origin-Resource-Policy'), 'cross-origin');
+assert.match(crossGet.headers.get('Vary'), /Origin/);
+ok('GET cross-origin expone ACAO, credenciales, CORP y Vary');
+
+const methodError = await worker.fetch(requestTo('/api/health', {
+  method: 'POST', headers: { Origin: external },
+}), {}, {});
+assert.equal(methodError.status, 405);
+assert.equal(methodError.headers.get('Access-Control-Allow-Origin'), external);
+assert.equal((await methodError.json()).ok, false);
+ok('respuestas de error (405) también incluyen CORS');
+
+const head = await worker.fetch(requestTo('/api/health', { method: 'HEAD' }), {}, {});
+assert.equal(head.status, 200);
+assert.equal(await head.text(), '');
+assert.equal(head.headers.get('Content-Type'), 'application/json; charset=utf-8');
+ok('HEAD responde 200 sin cuerpo pero con headers');
+
+const anonymous = await worker.fetch(requestTo('/api/health'), {}, {});
+assert.equal(anonymous.headers.get('Access-Control-Allow-Origin'), '*');
+assert.equal(anonymous.headers.get('Access-Control-Allow-Credentials'), null);
+ok('sin header Origin usa comodín "*" (acceso desde cualquier lado)');
 
 console.log(`\n✅ ${checks} verificaciones superadas. Todo listo para Cloudflare.`);

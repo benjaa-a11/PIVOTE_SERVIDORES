@@ -81,6 +81,20 @@ Agrega `?pretty=1` a cualquier ruta para ver el JSON con sangrías.
 }
 ```
 
+## CORS y acceso desde cualquier lado
+
+- `Access-Control-Allow-Origin` **refleja el `Origin`** de quien llama y añade `Access-Control-Allow-Credentials: true`. Si la petición no trae `Origin`, usa `*`.
+- El **preflight `OPTIONS`** responde `204` reflejando el método y los headers pedidos, con `Access-Control-Max-Age: 86400` (1 día) para no repetirlo.
+- Se permiten `GET`, `HEAD` y `OPTIONS`. `HEAD` devuelve los mismos headers sin cuerpo.
+- `Cross-Origin-Resource-Policy: cross-origin` y `Vary: Origin` evitan que el navegador o Cloudflare mezclen respuestas entre dominios.
+- Los headers CORS también están presentes en **errores** (400/404/405/502): `fetch()` nunca ve un error CORS opaco.
+- `Access-Control-Expose-Headers` publica `X-Proxy-Cache` y `X-Source-Fetched-At`.
+
+```js
+const res = await fetch('https://<tu-worker>.workers.dev/api?pretty=1');
+const data = await res.json();
+```
+
 ## Probar en local
 
 ```bash
